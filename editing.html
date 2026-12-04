@@ -4,28 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261130-1">
     <title>Bearbeiten – MPSQ</title>
 </head>
 <body>
 
     <!-- NAVIGATION -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="index.html" class="nav-logo"><img src="assets/images/mpsq-logo.png" alt="MPSQ Logo" class="nav-logo-img"></a>
-            <ul class="nav-links">
-                <li><a href="ueber-uns.html">Über uns</a></li>
-                <li><a href="event.html">Event</a></li>
-                <li><a href="team.html">Team</a></li>
+    <nav class="navbar" aria-label="Hauptnavigation">
+    <div class="container">
+        <a href="index.html" class="nav-logo" aria-label="MPSQ – Startseite"><img src="assets/images/mpsq-logo.png" alt="MPSQ" class="nav-logo-img"></a>
+        <ul class="nav-links" id="main-navigation">
+            <li><a href="ueber-uns.html">Über uns</a></li>
+            <li><a href="event.html">Event</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="mod.html">MPSQ Mod</a></li>
+            <li class="nav-more"><details><summary>Mehr</summary><ul class="nav-submenu">
                 <li><a href="bewerben.html">Bewerben</a></li>
-                <li><a href="sozial-media.html">Sozial Media</a></li>
                 <li><a href="mixelpixel.html">MixelPixel</a></li>
-            </ul>
-            <button class="nav-hamburger" aria-label="Menü öffnen">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+                <li><a href="sozial-media.html">Sozial Media</a></li>
+            </ul></details></li>
+        </ul>
+        <button class="nav-hamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    </div>
+</nav>
 
     <!-- PAGE HERO -->
     <div class="page-hero">
@@ -112,29 +114,14 @@
     </div>
 
     <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-inner">
-                <div class="footer-brand"><span>MP</span>SQ – MixelPixel Squid Game</div>
-                <nav class="footer-nav">
-                    <a href="ueber-uns.html">Über uns</a>
-                    <a href="event.html">Event</a>
-                    <a href="team.html">Team</a>
-                    <a href="bewerben.html">Bewerben</a>
-                    <a href="sozial-media.html">Sozial Media</a>
-                    <a href="mixelpixel.html">MixelPixel</a>
-                </nav>
-            </div>
-            <div class="footer-bottom">
-                &copy; 2025 MPSQ – MixelPixel Squid Game. Ein Projekt von
-                <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.
-            </div>
-        </div>
-    </footer>
+    <footer><div class="container"><div class="footer-inner">
+    <div class="footer-brand"><span>MP</span>SQ – MixelPixel Squid Game</div>
+    <nav class="footer-nav" aria-label="Weitere Seiten"><a href="ueber-uns.html">Über uns</a><a href="event.html">Event</a><a href="stats.html">Stats</a><a href="team.html">Team</a><a href="mod.html">MPSQ Mod</a><a href="mixelpixel.html">MixelPixel</a><a href="sozial-media.html">Sozial Media</a></nav>
+    </div><div class="footer-bottom">&copy; 2026 MPSQ – MixelPixel Squid Game. Ein Projekt auf <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.</div></div></footer>
 
     <script src="js/config.js"></script>
     <script src="js/supabase-client.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261130-1"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             await loadMembers();

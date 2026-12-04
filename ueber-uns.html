@@ -4,30 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Erfahre mehr über das MPSQ-Projekt – MixelPixel Squid Game.">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261130-1">
     <title>Über uns – MPSQ</title>
 </head>
 <body>
 
     <!-- NAVIGATION -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="index.html" class="nav-logo"><img src="assets/images/mpsq-logo.png" alt="MPSQ Logo" class="nav-logo-img"></a>
-            <ul class="nav-links">
-                <li><a href="ueber-uns.html">Über uns</a></li>
-                <li><a href="event.html">Event</a></li>
-                <li><a href="team.html">Team</a></li>
+    <nav class="navbar" aria-label="Hauptnavigation">
+    <div class="container">
+        <a href="index.html" class="nav-logo" aria-label="MPSQ – Startseite"><img src="assets/images/mpsq-logo.png" alt="MPSQ" class="nav-logo-img"></a>
+        <ul class="nav-links" id="main-navigation">
+            <li><a href="ueber-uns.html">Über uns</a></li>
+            <li><a href="event.html">Event</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="mod.html">MPSQ Mod</a></li>
+            <li class="nav-more"><details><summary>Mehr</summary><ul class="nav-submenu">
                 <li><a href="bewerben.html">Bewerben</a></li>
-                <li><a href="sozial-media.html">Sozial Media</a></li>
                 <li><a href="mixelpixel.html">MixelPixel</a></li>
-                <li><a href="mod.html">MPSQ Mod</a></li>
-                <li><a href="redeem.html">Redeem</a></li>
-            </ul>
-            <button class="nav-hamburger" aria-label="Menü öffnen">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+                <li><a href="sozial-media.html">Sozial Media</a></li>
+            </ul></details></li>
+        </ul>
+        <button class="nav-hamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    </div>
+</nav>
 
     <!-- PAGE HERO -->
     <div class="page-hero">
@@ -48,24 +48,7 @@
                         <div style="font-size:0.875rem;color:var(--text-secondary);">Bild folgt</div>
                     </div>
                 </div>
-                <div class="about-text" id="about-text">
-                    <h2>Was ist <span style="color:var(--accent-red)">MPSQ</span>?</h2>
-                    <p>
-                        MPSQ steht für <strong>MixelPixel Squid Game</strong> – ein einzigartiges
-                        Minecraft-Event-Projekt, das die Welt des beliebten Netflix-Hits in die
-                        Blocky-Welt von Minecraft überträgt.
-                    </p>
-                    <p>
-                        Organisiert vom MixelPixel-Team, bietet MPSQ spannende Minispiele,
-                        intensive Wettkämpfe und unvergessliche Momente für alle Teilnehmer.
-                    </p>
-                    <ul>
-                        <li>Hochwertige Custom-Maps und Minispiele</li>
-                        <li>Professionelle Event-Organisation durch MixelPixel</li>
-                        <li>Exklusive Preise und Auszeichnungen für die Besten</li>
-                        <li>Aufzeichnung und Veröffentlichung auf YouTube</li>
-                        <li>Aktive Community auf Discord</li>
-                    </ul>
+                <div class="about-text" id="about-text"><h2>Was ist MPSQ, wer sind wir?</h2><p>Wir sind eine Gruppe aus unterschiedlichsten Spielern, gemeinsam verfolgen wir das Ziel, euch einen unvergesslichen Abend zu gestalten. Durch genau Detail Arbeit, gutes Management und ein wachsames Auge, ist es uns möglich die Squid Game Spiele auf MixelPixel.net zu veranstalten.</p><p>Schon seit Jahren arbeiten wir an diesem Projekt, sind durch höhen und tiefen gegangen. Unser Team ist mal geschrumpft, mal gewachsen. Eins ist aber sicher, den Traum von Squid Game auf MixelPixel haben wir nie aufgegeben!</p><ul><li>Hochwertige Custom-Maps und Minispiele</li><li>Professionelle Event-Organisation durch unser Team</li><li>Exklusive Preise und Auszeichnungen für die Besten</li></ul>
                 </div>
             </div>
         </div>
@@ -105,70 +88,17 @@
         </div>
     </section>
 
-    <!-- HISTORY -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="history-title">Geschichte</h2>
-                <span class="section-divider"></span>
-            </div>
-            <div style="max-width:700px;margin:0 auto 28px;position:relative;">
-                <img id="timeline-image" alt="Timeline Bild" style="width:100%;height:auto;border-radius:var(--radius-md);display:none;">
-                <div id="timeline-image-placeholder" class="img-placeholder" aria-hidden="true">
-                    <span class="img-placeholder-icon">🖼</span>
-                    <span>Timeline-Bild folgt</span>
-                </div>
-            </div>
-            <div style="max-width:700px;margin:0 auto;" id="history-entries">
-                <div class="info-box" style="margin-bottom:20px;">
-                    <p>
-                        <strong style="color:var(--text-primary);">2023 – Die Idee entsteht</strong><br>
-                        Inspiriert von der Squid Game Serie entscheidet sich das MixelPixel-Team,
-                        ein Minecraft-Äquivalent zu erschaffen. Die erste konzeptionelle Phase beginnt.
-                    </p>
-                </div>
-                <div class="info-box" style="margin-bottom:20px;">
-                    <p>
-                        <strong style="color:var(--text-primary);">2024 – Erste Events</strong><br>
-                        Die ersten MPSQ-Events finden statt. Die Community wächst und die Begeisterung
-                        ist riesig. Erste Verbesserungen werden eingearbeitet.
-                    </p>
-                </div>
-                <div class="info-box">
-                    <p>
-                        <strong style="color:var(--text-primary);">2025 – Neue Saison</strong><br>
-                        MPSQ geht in eine neue Runde mit verbessertem Gameplay, neuen Maps
-                        und einer größeren Community als je zuvor.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Geschichte bleibt bis zur redaktionellen Ergänzung leer. -->
 
     <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-inner">
-                <div class="footer-brand"><span>MP</span>SQ – MixelPixel Squid Game</div>
-                <nav class="footer-nav">
-                    <a href="ueber-uns.html">Über uns</a>
-                    <a href="event.html">Event</a>
-                    <a href="team.html">Team</a>
-                    <a href="bewerben.html">Bewerben</a>
-                    <a href="sozial-media.html">Sozial Media</a>
-                    <a href="mixelpixel.html">MixelPixel</a>
-                </nav>
-            </div>
-            <div class="footer-bottom">
-                &copy; 2025 MPSQ – MixelPixel Squid Game. Ein Projekt von
-                <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.
-            </div>
-        </div>
-    </footer>
+    <footer><div class="container"><div class="footer-inner">
+    <div class="footer-brand"><span>MP</span>SQ – MixelPixel Squid Game</div>
+    <nav class="footer-nav" aria-label="Weitere Seiten"><a href="ueber-uns.html">Über uns</a><a href="event.html">Event</a><a href="stats.html">Stats</a><a href="team.html">Team</a><a href="mod.html">MPSQ Mod</a><a href="mixelpixel.html">MixelPixel</a><a href="sozial-media.html">Sozial Media</a></nav>
+    </div><div class="footer-bottom">&copy; 2026 MPSQ – MixelPixel Squid Game. Ein Projekt auf <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.</div></div></footer>
 
     <script src="js/api-config.js"></script>
     <script src="js/config.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261130-1"></script>
     <script>
         // Helper: safely set text content
         function setText(id, value) {
@@ -292,32 +222,23 @@
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
-            // Try Worker API first, fall back to local JSON
             try {
-                const res = await fetch(`${window.API_BASE_URL}/api/content-blocks?key=ueber-uns`);
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const out = await res.json();
-                const apiVal = out?.data?.value ?? out?.data;
-                if (apiVal) {
-                    renderAll(apiVal);
-                    return;
-                }
-                throw new Error('No data');
-            } catch (err) {
-                console.warn('Worker API failed, falling back to JSON:', err);
-            }
-
-            fetch('data/ueber-uns.json')
-                .then(r => {
-                    if (!r.ok) throw new Error('HTTP ' + r.status);
-                    return r.json();
-                })
-                .then(data => renderAll(data))
-                .catch(err => {
-                    // Graceful fallback: static content already rendered in HTML remains visible
-                    console.error('Failed to load ueber-uns.json:', err);
-                });
+                const localResponse = await fetch('data/ueber-uns.json', { cache: 'no-store' });
+                if (!localResponse.ok) throw new Error('Lokale Inhalte nicht erreichbar');
+                const local = await localResponse.json();
+                renderAll(local);
+                try {
+                    const response = await fetch(`${window.API_BASE_URL}/api/content-blocks?key=ueber-uns`, { signal: AbortSignal.timeout(8000) });
+                    if (!response.ok) return;
+                    const result = await response.json();
+                    const remote = result?.data?.value;
+                    if (!remote) return;
+                    // Copy and history are maintained in this repository; images and mission remain editable online.
+                    renderAll({ ...local, ...remote, about: { ...remote.about, ...local.about }, history: local.history });
+                } catch { /* Keep the local content when the API is unavailable. */ }
+            } catch (error) { console.warn(error); }
         });
     </script>
 </body>
 </html>
+

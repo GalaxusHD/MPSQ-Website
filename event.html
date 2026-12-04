@@ -4,30 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="MPSQ Events – Aktuelle und kommende Events des MixelPixel Squid Game.">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261130-1">
     <title>Event – MPSQ</title>
 </head>
 <body>
 
     <!-- NAVIGATION -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="index.html" class="nav-logo"><img src="assets/images/mpsq-logo.png" alt="MPSQ Logo" class="nav-logo-img"></a>
-            <ul class="nav-links">
-                <li><a href="ueber-uns.html">Über uns</a></li>
-                <li><a href="event.html">Event</a></li>
-                <li><a href="team.html">Team</a></li>
+    <nav class="navbar" aria-label="Hauptnavigation">
+    <div class="container">
+        <a href="index.html" class="nav-logo" aria-label="MPSQ – Startseite"><img src="assets/images/mpsq-logo.png" alt="MPSQ" class="nav-logo-img"></a>
+        <ul class="nav-links" id="main-navigation">
+            <li><a href="ueber-uns.html">Über uns</a></li>
+            <li><a href="event.html">Event</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="mod.html">MPSQ Mod</a></li>
+            <li class="nav-more"><details><summary>Mehr</summary><ul class="nav-submenu">
                 <li><a href="bewerben.html">Bewerben</a></li>
-                <li><a href="sozial-media.html">Sozial Media</a></li>
                 <li><a href="mixelpixel.html">MixelPixel</a></li>
-                <li><a href="mod.html">MPSQ Mod</a></li>
-                <li><a href="redeem.html">Redeem</a></li>
-            </ul>
-            <button class="nav-hamburger" aria-label="Menü öffnen">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+                <li><a href="sozial-media.html">Sozial Media</a></li>
+            </ul></details></li>
+        </ul>
+        <button class="nav-hamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    </div>
+</nav>
 
     <!-- PAGE HERO -->
     <div class="page-hero">
@@ -38,150 +38,15 @@
     </div>
 
     <!-- UPCOMING EVENTS -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="upcoming-title">Nächste Events</h2>
-                <span class="section-divider"></span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:16px;" id="upcoming-events">
-                <div class="event-card">
-                    <div class="event-date-block">
-                        <span class="day">15</span>
-                        <span class="month">Jun</span>
-                    </div>
-                    <div class="event-content">
-                        <span class="event-tag">Hauptevent</span>
-                        <div class="event-title">MPSQ Season 1 – Das große Finale</div>
-                        <div class="event-meta">
-                            <span>🕐 20:00 Uhr</span>
-                            <span>📍 MixelPixel Server</span>
-                            <span>👥 Max. 100 Spieler</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="event-card">
-                    <div class="event-date-block">
-                        <span class="day">22</span>
-                        <span class="month">Jun</span>
-                    </div>
-                    <div class="event-content">
-                        <span class="event-tag">Qualifikation</span>
-                        <div class="event-title">Qualifikationsrunde – Wer kommt weiter?</div>
-                        <div class="event-meta">
-                            <span>🕐 19:00 Uhr</span>
-                            <span>📍 MixelPixel Server</span>
-                            <span>👥 Max. 50 Spieler</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="event-card">
-                    <div class="event-date-block">
-                        <span class="day">01</span>
-                        <span class="month">Jul</span>
-                    </div>
-                    <div class="event-content">
-                        <span class="event-tag">Community</span>
-                        <div class="event-title">Community Warm-Up – Für alle!</div>
-                        <div class="event-meta">
-                            <span>🕐 18:00 Uhr</span>
-                            <span>📍 MixelPixel Server</span>
-                            <span>👥 Offen für alle</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="section"><div class="container"><div class="section-header"><h2 id="upcoming-title">Nächste Events</h2><span class="section-divider"></span></div><div id="upcoming-events" class="event-list"><p>Neue Termine werden hier angekündigt.</p></div></div></section>
 
-    <!-- GAMES -->
-    <section class="section highlight-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="games-title">Die Spiele</h2>
-                <p id="games-subtitle">Diese Minispiele erwarten euch beim nächsten Event</p>
-                <span class="section-divider"></span>
-            </div>
-            <div class="card-grid card-grid-3" id="games-grid">
-                <div class="card">
-                    <div style="font-size:2rem;margin-bottom:12px;">🟢</div>
-                    <h3 style="margin-bottom:8px;font-weight:700;">Rotes Licht, Grünes Licht</h3>
-                    <p style="color:var(--text-secondary);font-size:0.875rem;line-height:1.6;">
-                        Bewege dich nur, wenn das Licht grün ist. Wer erwischt wird, scheidet aus.
-                    </p>
-                    <span class="badge badge-red" style="margin-top:12px;">Klassiker</span>
-                </div>
-                <div class="card">
-                    <div style="font-size:2rem;margin-bottom:12px;">🍬</div>
-                    <h3 style="margin-bottom:8px;font-weight:700;">Zuckerstempel</h3>
-                    <p style="color:var(--text-secondary);font-size:0.875rem;line-height:1.6;">
-                        Schneide eine vorgegebene Form aus einem Keks – ohne sie zu zerbrechen.
-                    </p>
-                    <span class="badge badge-pink" style="margin-top:12px;">Geschick</span>
-                </div>
-                <div class="card">
-                    <div style="font-size:2rem;margin-bottom:12px;">🪢</div>
-                    <h3 style="margin-bottom:8px;font-weight:700;">Tauziehen</h3>
-                    <p style="color:var(--text-secondary);font-size:0.875rem;line-height:1.6;">
-                        Teams kämpfen gegeneinander. Nur das stärkere Team kommt weiter.
-                    </p>
-                    <span class="badge badge-red" style="margin-top:12px;">Teamarbeit</span>
-                </div>
-                <div class="card">
-                    <div style="font-size:2rem;margin-bottom:12px;">⚪</div>
-                    <h3 style="margin-bottom:8px;font-weight:700;">Murmeln</h3>
-                    <p style="color:var(--text-secondary);font-size:0.875rem;line-height:1.6;">
-                        Strategisches Glücksspiel gegen einen Partner. Nur einer geht weiter.
-                    </p>
-                    <span class="badge badge-pink" style="margin-top:12px;">Strategie</span>
-                </div>
-                <div class="card">
-                    <div style="font-size:2rem;margin-bottom:12px;">🔲</div>
-                    <h3 style="margin-bottom:8px;font-weight:700;">Glasbrücke</h3>
-                    <p style="color:var(--text-secondary);font-size:0.875rem;line-height:1.6;">
-                        Überquere die Brücke – aber welches Glas hält? Falsch gewählt, raus!
-                    </p>
-                    <span class="badge badge-red" style="margin-top:12px;">Glück</span>
-                </div>
-                <div class="card">
-                    <div style="font-size:2rem;margin-bottom:12px;">🗡️</div>
-                    <h3 style="margin-bottom:8px;font-weight:700;">Tintenfisch-Spiel</h3>
-                    <p style="color:var(--text-secondary);font-size:0.875rem;line-height:1.6;">
-                        Das finale Spiel. Angreifer gegen Verteidiger. Nur einer kann gewinnen.
-                    </p>
-                    <span class="badge badge-red" style="margin-top:12px;">Finale</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- GAMES -->
+<section class="section highlight-section"><div class="container"><div class="section-header"><h2 id="games-title">Die Spiele</h2><span class="section-divider"></span></div><div class="card-grid card-grid-3" id="games-grid"><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🔴🟢</div><h3>Rotes Licht, grünes Licht</h3><p>Der Klassiker. Spieler dürfen sich so lange bewegen, wie die Musik spielt und die grüne Lampe an ist. Wer sich bewegt, nachdem die Musik gestoppt hat, fliegt raus.</p><span class="badge badge-red" style="margin-top:12px;">Geduld</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🍪</div><h3>Dalgona</h3><p>Als Team müsst ihr zu den ersten drei von vier Teams gehören, die alle Zielblöcke ihrer Form abgeschossen haben.</p><span class="badge badge-red" style="margin-top:12px;">Teamwork</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🪢</div><h3>Tauziehen</h3><p>Zwei Teams, eine Angel pro Person. Das letzte Team, dessen Spieler nicht heruntergeangelt wurden, gewinnt.</p><span class="badge badge-red" style="margin-top:12px;">Flexibilität</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">⚪</div><h3>Murmelspiel</h3><p>10 Murmeln pro Spieler im Zweikampf. Nur wer am Ende alle 20 hat, gewinnt.</p><span class="badge badge-red" style="margin-top:12px;">Strategie</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🎪</div><h3>Trittsteinspiel</h3><p>Zwei Plattformen, eine sichere und eine unsichere. Wer es schafft, die andere Seite zu erreichen, gewinnt.</p><span class="badge badge-red" style="margin-top:12px;">Glück</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🦑</div><h3>Tintenfischspiel</h3><p>Nur einer kann gewinnen!</p><span class="badge badge-red" style="margin-top:12px;">Strategie</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🦵</div><h3>Sechsbein</h3><p>Zu fünft müsst ihr insgesamt 5 Minispiele in kurzer Zeit absolvieren.</p><span class="badge badge-red" style="margin-top:12px;">Teamwork</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🎠</div><h3>Durchmischen</h3><p>Ihr müsst euch vor Ablauf der Zeit in die sicheren Räume einschließen. Dabei dürft ihr nicht mehr oder weniger sein, als vorgegeben.</p><span class="badge badge-red" style="margin-top:12px;">Konzentration</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🔍</div><h3>Verstecken spielen</h3><p>Versteckt euch, ehe sie euch fangen!</p><span class="badge badge-red" style="margin-top:12px;">Vorsicht</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🎎</div><h3>Seilspringen</h3><p>Kommt unbeschadet auf die andere Seite, ohne vom Weg abzukommen.</p><span class="badge badge-red" style="margin-top:12px;">Geschick</span></div><div class="card"><div style="font-size:2rem;margin-bottom:12px;">🏙️</div><h3>Sky Squid Game</h3><p>Dreimal muss sich jemand opfern, ansonsten ist es für alle aus.</p><span class="badge badge-red" style="margin-top:12px;">Diplomatie</span></div></div></div></section>
 
-    <!-- PAST EVENTS -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 id="past-title">Vergangene Events</h2>
-                <span class="section-divider"></span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:16px;max-width:760px;margin:0 auto;" id="past-events">
-                <div class="event-card" style="opacity:0.6;">
-                    <div class="event-date-block" style="background:var(--bg-tertiary);border-color:var(--border-default);">
-                        <span class="day" style="color:var(--text-muted);">20</span>
-                        <span class="month">Apr</span>
-                    </div>
-                    <div class="event-content">
-                        <span class="event-tag" style="background:var(--bg-tertiary);color:var(--text-muted);">Abgeschlossen</span>
-                        <div class="event-title">MPSQ Beta – Erster Testlauf</div>
-                        <div class="event-meta">
-                            <span>✅ Abgeschlossen</span>
-                            <span>👥 30 Teilnehmer</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- PAST EVENTS -->
+<section class="section"><div class="container"><div class="section-header"><h2 id="past-title">Vergangene Spiele</h2><span class="section-divider"></span></div><div class="event-list past-event-list" id="past-events"><div class="event-card"><div class="event-date-block"><span class="day">9</span><span class="month">2 2025</span></div><div class="event-content"><div class="event-title">9. Spiel</div><div class="event-meta"><span>Gewinner: DXYunoXD</span></div></div></div><div class="event-card"><div class="event-date-block"><span class="day">8</span><span class="month">7 2023</span></div><div class="event-content"><div class="event-title">8. Spiel</div><div class="event-meta"><span>Gewinner: kreativ_builder</span></div></div></div><div class="event-card"><div class="event-date-block"><span class="day">3</span><span class="month">6 2023</span></div><div class="event-content"><div class="event-title">7. Spiel</div><div class="event-meta"><span>Gewinner: Skylla23</span></div></div></div><div class="event-card"><div class="event-date-block"><span class="day">7</span><span class="month">1 2023</span></div><div class="event-content"><div class="event-title">6. Spiel</div><div class="event-meta"><span>Gewinner: N3PP</span></div></div></div><div class="event-card"><div class="event-date-block"><span class="day">24</span><span class="month">9 2022</span></div><div class="event-content"><div class="event-title">5. Spiel</div><div class="event-meta"><span>Gewinner: Fishy_Fighter</span></div></div></div><div class="event-card"><div class="event-content"><div class="event-title">4. Aufgezeichnetes Spiel</div><div class="event-meta"><span>Gewinner: MatsLibur</span></div></div></div><div class="event-card"><div class="event-content"><div class="event-title">3. Aufgezeichnetes Spiel</div><div class="event-meta"><span>Gewinner: Passival8767</span></div></div></div><div class="event-card"><div class="event-content"><div class="event-title">2. Aufgezeichnetes Spiel</div><div class="event-meta"><span>Gewinner: MatsLibur</span></div></div></div><div class="event-card"><div class="event-content"><div class="event-title">1. Aufgezeichnetes Spiel</div><div class="event-meta"><span>Gewinner: Daniel_Mistery</span></div></div></div></div></div></section>
 
-    <!-- CTA -->
+<!-- CTA -->
     <section class="section highlight-section">
         <div class="container" style="text-align:center;">
             <h2 style="font-size:2rem;font-weight:700;margin-bottom:12px;">Beim nächsten Event als Teamler dabei sein?</h2>
@@ -193,29 +58,14 @@
     </section>
 
     <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-inner">
-                <div class="footer-brand"><span>MP</span>SQ – MixelPixel Squid Game</div>
-                <nav class="footer-nav">
-                    <a href="ueber-uns.html">Über uns</a>
-                    <a href="event.html">Event</a>
-                    <a href="team.html">Team</a>
-                    <a href="bewerben.html">Bewerben</a>
-                    <a href="sozial-media.html">Sozial Media</a>
-                    <a href="mixelpixel.html">MixelPixel</a>
-                </nav>
-            </div>
-            <div class="footer-bottom">
-                &copy; 2025 MPSQ – MixelPixel Squid Game. Ein Projekt von
-                <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.
-            </div>
-        </div>
-    </footer>
+    <footer><div class="container"><div class="footer-inner">
+    <div class="footer-brand"><span>MP</span>SQ – MixelPixel Squid Game</div>
+    <nav class="footer-nav" aria-label="Weitere Seiten"><a href="ueber-uns.html">Über uns</a><a href="event.html">Event</a><a href="stats.html">Stats</a><a href="team.html">Team</a><a href="mod.html">MPSQ Mod</a><a href="mixelpixel.html">MixelPixel</a><a href="sozial-media.html">Sozial Media</a></nav>
+    </div><div class="footer-bottom">&copy; 2026 MPSQ – MixelPixel Squid Game. Ein Projekt auf <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.</div></div></footer>
 
     <script src="js/api-config.js"></script>
     <script src="js/config.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261130-1"></script>
     <script>
         function escapeHtml(str) {
             const d = document.createElement('div');
@@ -229,18 +79,18 @@
         }
 
         function buildEventCard(ev, past) {
-            const pastStyle = past ? 'style="opacity:0.6;"' : '';
+            const pastStyle = '';
             const dateStyle = past ? 'style="background:var(--bg-tertiary);border-color:var(--border-default);"' : '';
             const dayStyle = past ? 'style="color:var(--text-muted);"' : '';
             const tagStyle = past ? 'style="background:var(--bg-tertiary);color:var(--text-muted);"' : '';
             return `
                 <div class="event-card" ${pastStyle}>
-                    <div class="event-date-block" ${dateStyle}>
-                        <span class="day" ${dayStyle}>${escapeHtml(ev.day)}</span>
-                        <span class="month">${escapeHtml(ev.month)}</span>
-                    </div>
+                    ${ev.day || ev.month ? `<div class="event-date-block" ${dateStyle}>
+                        <span class="day" ${dayStyle}>${escapeHtml(ev.day || '')}</span>
+                        <span class="month">${escapeHtml(ev.month || '')}</span>
+                    </div>` : ''}
                     <div class="event-content">
-                        <span class="event-tag" ${tagStyle}>${escapeHtml(ev.tag)}</span>
+                        ${ev.tag ? `<span class="event-tag" ${tagStyle}>${escapeHtml(ev.tag)}</span>` : ''}
                         <div class="event-title">${escapeHtml(ev.title)}</div>
                         <div class="event-meta">
                             ${(ev.meta || []).map(m => `<span>${escapeHtml(m)}</span>`).join('')}
@@ -261,7 +111,7 @@
                 setText('upcoming-title', publicData.upcomingEvents.title);
                 const container = document.getElementById('upcoming-events');
                 if (container && publicData.upcomingEvents.events) {
-                    container.innerHTML = publicData.upcomingEvents.events.map(ev => buildEventCard(ev, false)).join('');
+                    container.innerHTML = publicData.upcomingEvents.events.map(ev => buildEventCard(ev, false)).join('') || '<p>Neue Termine werden hier angekündigt.</p>';
                 }
             }
 
@@ -286,40 +136,29 @@
                 setText('past-title', publicData.pastEvents.title);
                 const container = document.getElementById('past-events');
                 if (container && publicData.pastEvents.events) {
-                    container.innerHTML = publicData.pastEvents.events.map(ev => buildEventCard(ev, true)).join('');
+                    container.innerHTML = [...publicData.pastEvents.events].sort((a, b) => (b.number || parseInt(b.title) || 0) - (a.number || parseInt(a.title) || 0)).map(ev => buildEventCard(ev, true)).join('');
                 }
             }
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
-            // Try Worker API first, fall back to local JSON
             try {
-                const res = await fetch(`${window.API_BASE_URL}/api/content-blocks?key=event`);
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const out = await res.json();
-                const apiVal = out?.data?.value ?? out?.data;
-                if (apiVal) {
-                    renderEvents(apiVal);
-                    return;
-                }
-                throw new Error('No data');
-            } catch (err) {
-                console.warn('Worker API failed, falling back to JSON:', err);
-            }
-
-            fetch('data/event.json')
-                .then(r => {
-                    if (!r.ok) throw new Error('HTTP ' + r.status);
-                    return r.json();
-                })
-                .then(data => {
-                    renderEvents(data);
-                })
-                .catch(err => {
-                    // Graceful fallback: static content already rendered in HTML remains visible
-                    console.error('Failed to load event.json:', err);
-                });
+                const localResponse = await fetch('data/event.json', { cache: 'no-store' });
+                if (!localResponse.ok) throw new Error('Lokale Inhalte nicht erreichbar');
+                const local = await localResponse.json();
+                renderEvents(local);
+                try {
+                    const response = await fetch(`${window.API_BASE_URL}/api/content-blocks?key=event`, { signal: AbortSignal.timeout(8000) });
+                    if (!response.ok) return;
+                    const result = await response.json();
+                    const remote = result?.data?.value;
+                    if (!remote) return;
+                    // Upcoming dates stay live; confirmed games and results come from this repository.
+                    renderEvents({ ...local, ...remote, games: local.games, pastEvents: local.pastEvents });
+                } catch { /* Keep the local content when the API is unavailable. */ }
+            } catch (error) { console.warn(error); }
         });
     </script>
 </body>
 </html>
+
