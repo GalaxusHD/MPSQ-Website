@@ -3,87 +3,183 @@
   "pageSubtitle": "Verpasse kein MPSQ-Event – bleib auf dem Laufenden.",
   "upcomingEvents": {
     "title": "Nächste Events",
-    "events": [
-      {
-        "day": "15",
-        "month": "Jun",
-        "tag": "Hauptevent",
-        "title": "MPSQ Season 1 – Das große Finale",
-        "meta": ["🕐 20:00 Uhr", "📍 MixelPixel Server", "👥 Max. 100 Spieler"]
-      },
-      {
-        "day": "22",
-        "month": "Jun",
-        "tag": "Qualifikation",
-        "title": "Qualifikationsrunde – Wer kommt weiter?",
-        "meta": ["🕐 19:00 Uhr", "📍 MixelPixel Server", "👥 Max. 50 Spieler"]
-      },
-      {
-        "day": "01",
-        "month": "Jul",
-        "tag": "Community",
-        "title": "Community Warm-Up – Für alle!",
-        "meta": ["🕐 18:00 Uhr", "📍 MixelPixel Server", "👥 Offen für alle"]
-      }
-    ]
+    "events": []
   },
   "games": {
     "title": "Die Spiele",
-    "subtitle": "Diese Minispiele erwarten euch beim nächsten Event",
+    "subtitle": "",
     "items": [
       {
-        "icon": "🟢",
-        "title": "Rotes Licht, Grünes Licht",
-        "text": "Bewege dich nur, wenn das Licht grün ist. Wer erwischt wird, scheidet aus.",
-        "badge": "Klassiker",
+        "icon": "🔴🟢",
+        "title": "Rotes Licht, grünes Licht",
+        "text": "Der Klassiker. Spieler dürfen sich so lange bewegen, wie die Musik spielt und die grüne Lampe an ist. Wer sich bewegt, nachdem die Musik gestoppt hat, fliegt raus.",
+        "badge": "Geduld",
         "badgeClass": "badge-red"
       },
       {
-        "icon": "🍬",
-        "title": "Zuckerstempel",
-        "text": "Schneide eine vorgegebene Form aus einem Keks – ohne sie zu zerbrechen.",
-        "badge": "Geschick",
-        "badgeClass": "badge-pink"
+        "icon": "🍪",
+        "title": "Dalgona",
+        "text": "Als Team müsst ihr zu den ersten drei von vier Teams gehören, die alle Zielblöcke ihrer Form abgeschossen haben.",
+        "badge": "Teamwork",
+        "badgeClass": "badge-red"
       },
       {
         "icon": "🪢",
         "title": "Tauziehen",
-        "text": "Teams kämpfen gegeneinander. Nur das stärkere Team kommt weiter.",
-        "badge": "Teamarbeit",
+        "text": "Zwei Teams, eine Angel pro Person. Das letzte Team, dessen Spieler nicht heruntergeangelt wurden, gewinnt.",
+        "badge": "Flexibilität",
         "badgeClass": "badge-red"
       },
       {
         "icon": "⚪",
-        "title": "Murmeln",
-        "text": "Strategisches Glücksspiel gegen einen Partner. Nur einer geht weiter.",
+        "title": "Murmelspiel",
+        "text": "10 Murmeln pro Spieler im Zweikampf. Nur wer am Ende alle 20 hat, gewinnt.",
         "badge": "Strategie",
-        "badgeClass": "badge-pink"
+        "badgeClass": "badge-red"
       },
       {
-        "icon": "🔲",
-        "title": "Glasbrücke",
-        "text": "Überquere die Brücke – aber welches Glas hält? Falsch gewählt, raus!",
+        "icon": "🎪",
+        "title": "Trittsteinspiel",
+        "text": "Zwei Plattformen, eine sichere und eine unsichere. Wer es schafft, die andere Seite zu erreichen, gewinnt.",
         "badge": "Glück",
         "badgeClass": "badge-red"
       },
       {
-        "icon": "🗡️",
-        "title": "Tintenfisch-Spiel",
-        "text": "Das finale Spiel. Angreifer gegen Verteidiger. Nur einer kann gewinnen.",
-        "badge": "Finale",
+        "icon": "🦑",
+        "title": "Tintenfischspiel",
+        "text": "Nur einer kann gewinnen!",
+        "badge": "Strategie",
+        "badgeClass": "badge-red"
+      },
+      {
+        "icon": "🦵",
+        "title": "Sechsbein",
+        "text": "Zu fünft müsst ihr insgesamt 5 Minispiele in kurzer Zeit absolvieren.",
+        "badge": "Teamwork",
+        "badgeClass": "badge-red"
+      },
+      {
+        "icon": "🎠",
+        "title": "Durchmischen",
+        "text": "Ihr müsst euch vor Ablauf der Zeit in die sicheren Räume einschließen. Dabei dürft ihr nicht mehr oder weniger sein, als vorgegeben.",
+        "badge": "Konzentration",
+        "badgeClass": "badge-red"
+      },
+      {
+        "icon": "🔍",
+        "title": "Verstecken spielen",
+        "text": "Versteckt euch, ehe sie euch fangen!",
+        "badge": "Vorsicht",
+        "badgeClass": "badge-red"
+      },
+      {
+        "icon": "🎎",
+        "title": "Seilspringen",
+        "text": "Kommt unbeschadet auf die andere Seite, ohne vom Weg abzukommen.",
+        "badge": "Geschick",
+        "badgeClass": "badge-red"
+      },
+      {
+        "icon": "🏙️",
+        "title": "Sky Squid Game",
+        "text": "Dreimal muss sich jemand opfern, ansonsten ist es für alle aus.",
+        "badge": "Diplomatie",
         "badgeClass": "badge-red"
       }
     ]
   },
   "pastEvents": {
-    "title": "Vergangene Events",
+    "title": "Vergangene Spiele",
     "events": [
       {
-        "day": "20",
-        "month": "Apr",
-        "tag": "Abgeschlossen",
-        "title": "MPSQ Beta – Erster Testlauf",
-        "meta": ["✅ Abgeschlossen", "👥 30 Teilnehmer"]
+        "number": 9,
+        "day": "9",
+        "month": "2 2025",
+        "tag": "",
+        "title": "9. Spiel",
+        "meta": [
+          "Gewinner: DXYunoXD"
+        ]
+      },
+      {
+        "number": 8,
+        "day": "8",
+        "month": "7 2023",
+        "tag": "",
+        "title": "8. Spiel",
+        "meta": [
+          "Gewinner: kreativ_builder"
+        ]
+      },
+      {
+        "number": 7,
+        "day": "3",
+        "month": "6 2023",
+        "tag": "",
+        "title": "7. Spiel",
+        "meta": [
+          "Gewinner: Skylla23"
+        ]
+      },
+      {
+        "number": 6,
+        "day": "7",
+        "month": "1 2023",
+        "tag": "",
+        "title": "6. Spiel",
+        "meta": [
+          "Gewinner: N3PP"
+        ]
+      },
+      {
+        "number": 5,
+        "day": "24",
+        "month": "9 2022",
+        "tag": "",
+        "title": "5. Spiel",
+        "meta": [
+          "Gewinner: Fishy_Fighter"
+        ]
+      },
+      {
+        "number": 4,
+        "day": "",
+        "month": "",
+        "tag": "",
+        "title": "4. Aufgezeichnetes Spiel",
+        "meta": [
+          "Gewinner: MatsLibur"
+        ]
+      },
+      {
+        "number": 3,
+        "day": "",
+        "month": "",
+        "tag": "",
+        "title": "3. Aufgezeichnetes Spiel",
+        "meta": [
+          "Gewinner: Passival8767"
+        ]
+      },
+      {
+        "number": 2,
+        "day": "",
+        "month": "",
+        "tag": "",
+        "title": "2. Aufgezeichnetes Spiel",
+        "meta": [
+          "Gewinner: MatsLibur"
+        ]
+      },
+      {
+        "number": 1,
+        "day": "",
+        "month": "",
+        "tag": "",
+        "title": "1. Aufgezeichnetes Spiel",
+        "meta": [
+          "Gewinner: Daniel_Mistery"
+        ]
       }
     ]
   }
