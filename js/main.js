@@ -10,40 +10,68 @@ document.addEventListener('DOMContentLoaded', () => {
         const href = link.getAttribute('href');
         if (href === currentPage || (currentPage === '' && href === 'index.html')) {
             link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+            link.closest('.nav-more')?.classList.add('active');
         }
     });
 
     // Hamburger menu toggle
     const hamburger = document.querySelector('.nav-hamburger');
     const navMenu = document.querySelector('.nav-links');
+    const moreMenu = document.querySelector('.nav-more details');
+    const closeNavigation = () => {
+        hamburger?.classList.remove('open');
+        hamburger?.setAttribute('aria-expanded', 'false');
+        hamburger?.setAttribute('aria-label', 'Menü öffnen');
+        navMenu?.classList.remove('open');
+        if (moreMenu) moreMenu.open = false;
+    };
 
     if (hamburger && navMenu) {
         hamburger.addEventListener('click', () => {
             hamburger.classList.toggle('open');
             navMenu.classList.toggle('open');
+            const expanded = navMenu.classList.contains('open');
+            hamburger.setAttribute('aria-expanded', String(expanded));
+            hamburger.setAttribute('aria-label', expanded ? 'Menü schließen' : 'Menü öffnen');
+            if (!expanded && moreMenu) moreMenu.open = false;
         });
 
         // Close menu when clicking a link
         navMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
-                hamburger.classList.remove('open');
-                navMenu.classList.remove('open');
+                closeNavigation();
             });
         });
 
         // Close menu on outside click
         document.addEventListener('click', (e) => {
             if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-                hamburger.classList.remove('open');
-                navMenu.classList.remove('open');
+                closeNavigation();
             }
         });
     }
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (moreMenu?.open) {
+            moreMenu.open = false;
+            moreMenu.querySelector('summary').focus();
+        } else if (navMenu?.classList.contains('open')) {
+            closeNavigation();
+            hamburger.focus();
+        }
+    });
+    document.addEventListener('focusin', event => {
+        if (moreMenu && !moreMenu.contains(event.target)) moreMenu.open = false;
+    });
 
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            const target = document.querySelector(this.getAttribute('href'));
+            // Mod section links use native hashes, including browser back/forward.
+            if (this.closest('.mod-layout')) return;
+            const hash = this.getAttribute('href');
+            const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
             if (target) {
                 e.preventDefault();
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
