@@ -1546,3 +1546,65 @@ footer {
     font-weight: 700;
     line-height: 1;
 }
+
+/* Main navigation and integrated mod documentation */
+[hidden] { display: none !important; }
+.nav-links > li { position: relative; }
+.nav-more summary { color: var(--text-secondary); padding: 6px 14px; font-size: .92rem; font-weight: 500; cursor: pointer; border-radius: var(--radius-md); list-style: none; }
+.nav-more summary::-webkit-details-marker { display: none; }
+.nav-more summary::after { content: '⌄'; margin-left: 8px; }
+.nav-more summary:hover, .nav-more details[open] summary { background: var(--bg-hover); color: white; }
+.nav-more.active summary { color: var(--accent-pink); }
+.nav-submenu { position: absolute; top: calc(100% + 12px); right: 0; min-width: 180px; padding: 8px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--bg-secondary); box-shadow: var(--shadow-lg); }
+.nav-submenu a { display: block; padding: 10px 14px; }
+.navbar :focus-visible, .mod-layout :focus-visible { outline: 2px solid var(--accent-pink); outline-offset: 4px; }
+.mod-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; flex: 1; align-items: start; }
+.mod-sidebar { position: sticky; top: calc(var(--nav-height) + 24px); max-height: calc(100dvh - var(--nav-height) - 48px); overflow-y: auto; padding: 4px; }
+.mod-sidebar a { display: block; padding: 12px 14px; margin: 3px 0; border-radius: 8px; color: var(--text-secondary); text-decoration: none; }
+.mod-sidebar a:hover { background: var(--bg-hover); color: white; }
+.mod-sidebar a[aria-current] { background: var(--accent-red-dim); color: var(--accent-pink); font-weight: 650; }
+.mod-entry-links { margin-bottom: 24px; }
+.mod-wiki-box { border: 1px solid var(--border-default); border-radius: 16px; padding: 18px 12px 12px; background: var(--bg-secondary); }
+.mod-wiki-box h2 { padding: 0 14px 12px; text-transform: uppercase; font-size: .9rem; letter-spacing: .06em; }
+.mod-content { min-width: 0; padding-top: 8px; }
+.mod-content section { scroll-margin-top: calc(var(--nav-height) + 24px); }
+.mod-content h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.15; padding-bottom: 26px; margin-bottom: 28px; border-bottom: 1px solid var(--border-default); }
+.mod-content h2 { font-size: 1.4rem; margin: 30px 0 12px; }
+.mod-content p { color: var(--text-secondary); margin-bottom: 20px; }
+.mod-content .mod-lead { font-size: 1.15rem; line-height: 1.8; }
+.mod-eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: var(--accent-pink) !important; margin-bottom: 12px; }
+.mod-callout { padding: 24px; margin: 28px 0; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 14px; }
+.mod-callout h2 { margin-top: 0; }
+.mod-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.mod-actions a { overflow-wrap: anywhere; }
+.mod-redeem { display: grid; gap: 12px; padding: 24px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 14px; }
+.mod-redeem label { font-weight: 600; }
+.mod-redeem input { min-width: 0; width: 100%; padding: 12px; background: var(--bg-primary); color: white; font: inherit; border: 1px solid var(--border-default); border-radius: 8px; }
+.mod-redeem button { margin-top: 8px; }
+.mod-redeem p:empty { display: none; }
+@media (max-width: 768px) {
+    .nav-links { align-items: stretch; max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; }
+    .nav-more summary { padding: 10px 14px; }
+    .nav-submenu { position: static; margin: 4px 10px; box-shadow: none; }
+    .mod-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 24px 18px 48px; }
+    .mod-sidebar { position: static; max-height: none; overflow: visible; }
+    .mod-entry-links { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+    .mod-wiki-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mod-wiki-box h2 { grid-column: 1 / -1; }
+    .mod-wiki-box a { font-size: .9rem; padding: 10px; }
+}
+
+/* Refined dropdown, server address and event archive */
+.nav-more summary { display: flex; align-items: center; gap: 10px; }
+.nav-more summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; margin: -4px 2px 0 0; transform: rotate(45deg); transition: transform .18s ease; }
+.nav-more details[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.server-address { display: flex; gap: 12px; flex-wrap: wrap; }
+.server-address input { flex: 1; min-width: 0; width: 100%; padding: 12px 16px; font: 600 1.1rem monospace; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-default); border-radius: 8px; }
+#copy-server-status { font-size: .9rem; margin: 12px 0 0; }
+#copy-server-status:empty { display: none; }
+.event-list { display: flex; flex-direction: column; gap: 16px; }
+.past-event-list { max-width: 760px; margin: 0 auto; }
+#games-grid h3 { margin-bottom: 8px; font-weight: 700; }
+#games-grid p { color: var(--text-secondary); font-size: .875rem; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .nav-more summary::after { transition: none; } }
