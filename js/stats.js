@@ -3,7 +3,6 @@
     const root = document.querySelector('.stats-page');
     const form = document.getElementById('stats-search');
     const input = document.getElementById('stats-name');
-    const edition = document.getElementById('stats-edition');
     const message = document.getElementById('stats-message');
     const profile = document.getElementById('stats-profile');
     const stage = document.getElementById('stats-skin-stage');
@@ -11,33 +10,7 @@
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let viewer, controller, revision = 0, animationFrame = 0;
 
-    function parseName(raw, platform) {
-        const name = raw.trim().replace(/^\./, '');
-        const bedrock = raw.trim().startsWith('.') || platform === 'bedrock';
-        if (!(bedrock ? /^[\p{L}\p{N}_ ]{1,16}$/u : /^[A-Za-z0-9_]{3,16}$/).test(name)) {
-            throw new Error(bedrock ? 'Bitte einen Bedrock-Gamertag mit 1–16 Zeichen eingeben.' : 'Java-Namen bestehen aus 3–16 Buchstaben, Zahlen oder Unterstrichen.');
-        }
-        return {name, bedrock, route: (bedrock ? '.' : '') + name};
-    }
-    async function getJson(url, signal) {
-        const response = await fetch(url, {signal, credentials: 'omit'});
-        if (response.status === 404 || response.status === 400) throw new Error('Dieser Spieler wurde nicht gefunden. Bitte prüfe den Namen.');
-        if (!response.ok) throw new Error('Der Profildienst ist gerade nicht erreichbar. Bitte versuche es später erneut.');
-        return response.json();
-    }
-    async function resolveSkin(player, signal) {
-        if (!player.bedrock) {
-            const result = await getJson('https://playerdb.co/api/player/minecraft/' + encodeURIComponent(player.name), signal);
-            const data = result.data?.player;
-            if (!result.success || !data?.id) throw new Error('Dieser Java-Spieler wurde nicht gefunden.');
-            return {name: data.username, url: 'https://mc-heads.net/skin/' + encodeURIComponent(data.id)};
-        }
-        const result = await getJson('https://api.geysermc.org/v2/xbox/xuid/' + encodeURIComponent(player.name), signal);
-        if (!result.xuid || (typeof result.xuid === 'number' && !Number.isSafeInteger(result.xuid))) throw new Error('Dieser Bedrock-Spieler konnte nicht aufgelöst werden.');
-        const skin = await getJson('https://api.geysermc.org/v2/skin/' + encodeURIComponent(String(result.xuid)), signal);
-        if (!skin.texture_id || !/^[a-f0-9]+$/i.test(skin.texture_id)) throw new Error('Für diesen Bedrock-Spieler ist noch kein kompatibler Skin verfügbar.');
-        return {name: player.name, url: 'https://mc-heads.net/skin/' + skin.texture_id};
-    }
+    const {parseName, resolveSkin, rankFor} = window.MPSQStatsPlayer;
     function dispose() {
         controller?.abort();
         cancelAnimationFrame(animationFrame);
@@ -64,10 +37,12 @@
         void profile.offsetWidth;
         profile.classList.add('is-entering');
         input.value = player.name;
-        edition.value = player.bedrock ? 'bedrock' : 'java';
         message.textContent = '';
         document.getElementById('stats-player-name').textContent = player.name;
-        document.getElementById('stats-player-edition').textContent = (player.bedrock ? 'Bedrock' : 'Java') + ' Edition';
+        const rank = document.getElementById('stats-rank');
+        rank.textContent = '—';
+        rank.setAttribute('aria-hidden', 'true');
+        document.getElementById('stats-rank-note').textContent = 'Noch nicht verfügbar';
         document.title = player.name + ' · Statistiken – MPSQ';
         skinStatus.textContent = 'Skin wird geladen …';
         stage.setAttribute('aria-busy', 'true');
@@ -75,6 +50,12 @@
         try {
             const skin = await resolveSkin(player, signal);
             if (request !== revision) return;
+            const knownRank = rankFor(skin);
+            if (knownRank) {
+                rank.textContent = knownRank;
+                rank.removeAttribute('aria-hidden');
+                document.getElementById('stats-rank-note').textContent = 'Teamrang';
+            }
             if (!window.skinview3d) throw new Error('Die 3D-Ansicht konnte nicht geladen werden.');
             document.getElementById('stats-player-name').textContent = skin.name;
             currentViewer = new skinview3d.SkinViewer({canvas: document.getElementById('stats-skin'), width: stage.clientWidth, height: stage.clientHeight, zoom: .85, fov: 40});
@@ -89,15 +70,20 @@
             if (request !== revision) return;
             viewer.playerObject.skin.setOuterLayerVisible(true);
             stage.classList.add('is-ready');
-            const started = performance.now();
-            const finishAngle = -.15;
-            const rotate = now => {
+            let elapsed = 0;
+            let previous = performance.now();
+            const animate = now => {
                 if (request !== revision || !viewer) return;
-                const progress = reducedMotion.matches ? 1 : Math.min(1, (now - started) / 1000);
-                viewer.playerObject.rotation.y = finishAngle + (1 - Math.pow(progress, .45)) * 1.9;
-                if (progress < 1) animationFrame = requestAnimationFrame(rotate);
+                const delta = Math.min(.05, Math.max(0, (now - previous) / 1000));
+                previous = now;
+                if (!document.hidden) {
+                    if (!reducedMotion.matches) elapsed += delta;
+                    window.MPSQStatsMotion.pose(viewer.playerObject, elapsed, reducedMotion.matches);
+                }
+                animationFrame = requestAnimationFrame(animate);
             };
-            animationFrame = requestAnimationFrame(rotate);
+            window.MPSQStatsMotion.pose(viewer.playerObject, 0, reducedMotion.matches);
+            animationFrame = requestAnimationFrame(animate);
         } catch (error) {
             if (request !== revision) return;
             currentViewer?.dispose();
@@ -122,15 +108,15 @@
         try {
             const raw = path ? decodeURIComponent(path[1]) : query;
             if (!raw) return showLanding();
-            const player = parseName(raw, raw.startsWith('.') ? 'bedrock' : 'java');
-            if (query) history.replaceState(null, '', '/stats/' + encodeURIComponent(player.route));
+            const player = parseName(raw);
+            if (query || raw !== player.route) history.replaceState(null, '', '/stats/' + encodeURIComponent(player.route));
             showPlayer(player);
         } catch (error) { showLanding(); message.textContent = error.message; }
     }
     form.addEventListener('submit', event => {
         event.preventDefault();
         try {
-            const player = parseName(input.value, edition.value);
+            const player = parseName(input.value);
             history.pushState(null, '', '/stats/' + encodeURIComponent(player.route));
             showPlayer(player);
         } catch (error) { message.textContent = error.message; input.focus(); }
