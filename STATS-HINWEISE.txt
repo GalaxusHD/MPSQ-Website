@@ -2,11 +2,14 @@ Website-Update: Statistiken und kurze Adressen, 5. Dezember 2026
 
 Statistikseite
 - Einstieg unter /stats, Spielerprofile unter /stats/Spielername.
-- Java: 3–16 Zeichen, Buchstaben/Ziffern/Unterstrich.
-- Bedrock: Edition auswählen oder einen Punkt vor den Gamertag setzen.
-  Die Profiladresse enthält den Punkt, damit gleiche Java-/Bedrock-Namen
-  unterschieden werden. Leerzeichen werden in der Adresse kodiert.
-- Die sechs Statistikfelder sind ausdrücklich Platzhalter ohne Zahlen.
+- Automatische Erkennung: zunächst Java prüfen, bei bestätigtem Nichtfund
+  Bedrock. Bei identischen Namen hat Java Vorrang. Ein Ausfall des Java-
+  Dienstes wählt nicht versehentlich den gleichnamigen Bedrock-Spieler.
+  Leerzeichen werden in der Adresse kodiert. Alte .Name-Adressen bleiben
+  lesbar und werden auf die automatische Suche ohne Punkt normalisiert.
+- Die Statistikfelder sind Platzhalter ohne erfundene Zahlen. Ausnahme:
+  Das aufgelöste Java-Profil MP_SquidGame zeigt vorläufig Sr. Offizier.
+  Das ist nur eine lokale Anzeigevorgabe, keine Vergabe von Berechtigungen.
   Es gibt noch keine Datenquelle und keine neue SQL-Migration.
 - Für die spätere Anbindung Spieler über Java-UUID bzw. Bedrock-XUID zuordnen,
   nicht ausschließlich über veränderbare Namen. Fehlende Werte sind null;
@@ -26,6 +29,9 @@ Skins und externe Dienste
   Quelle: https://github.com/bs-community/skinview3d
   Download: offizielles npm-Archiv, SHA-512 gegen Registry-Integrität geprüft.
   Bibliothek und Lizenzen liegen in js/vendor. Äußere Skin-Ebene ist aktiv.
+- Animation: kurzer Auftritt mit Schritten, Begrüßungswinken, danach eine
+  Schleife mit sanften Kopf-/Armbewegungen und gelegentlichem Winken.
+  Im Hintergrund pausiert die Animation; reduzierte Bewegung wird beachtet.
 
 Kurze Adressen / Hosting
 - Interne Links verwenden /team, /event, /mod usw.; das Logo verweist auf /.
