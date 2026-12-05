@@ -1,24 +1,53 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stats – MPSQ</title><link rel="stylesheet" href="css/style.css?v=20261205-1">    <script src="js/site-media.js?v=20261205-1" defer></script>
+<html lang="de"><head><base href="/stats"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Statistiken – MPSQ</title><link rel="stylesheet" href="css/style.css?v=20261205-2">    <script src="js/site-media.js?v=20261205-1" defer></script>
+<link rel="stylesheet" href="css/stats.css?v=20261205-2">
+<script src="js/vendor/skinview3d-3.4.2.js" defer></script>
+<script src="js/stats.js?v=20261205-2" defer></script>
+<link rel="icon" href="/favicon.ico?v=20261205-2" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/assets/images/favicon-32.png?v=20261205-2" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<script src="/js/clean-urls.js?v=20261205-2"></script>
 </head>
 <body><nav class="navbar" aria-label="Hauptnavigation">
     <div class="container">
-        <a href="index.html" class="nav-logo" aria-label="MPSQ – Startseite"><img src="assets/images/mpsq-logo.png" alt="MPSQ" class="nav-logo-img"></a>
+        <a href="/" class="nav-logo" aria-label="MPSQ – Startseite"><img src="assets/images/mpsq-logo.png" alt="MPSQ" class="nav-logo-img"></a>
         <ul class="nav-links" id="main-navigation">
-            <li><a href="ueber-uns.html">Über uns</a></li>
-            <li><a href="event.html">Event</a></li>
-            <li><a href="stats.html">Stats</a></li>
-            <li><a href="team.html">Team</a></li>
-            <li><a href="mod.html">MPSQ Mod</a></li>
+            <li><a href="/ueber-uns">Über uns</a></li>
+            <li><a href="/event">Event</a></li>
+            <li><a href="/stats">Stats</a></li>
+            <li><a href="/team">Team</a></li>
+            <li><a href="/mod">MPSQ Mod</a></li>
             <li class="nav-more"><details><summary>Mehr</summary><ul class="nav-submenu">
-                <li><a href="bewerben.html">Bewerben</a></li>
-                <li><a href="mixelpixel.html">MixelPixel</a></li>
-                <li><a href="sozial-media.html">Sozial Media</a></li>
+                <li><a href="/bewerben">Bewerben</a></li>
+                <li><a href="/mixelpixel">MixelPixel</a></li>
+                <li><a href="/sozial-media">Sozial Media</a></li>
             </ul></details></li>
         </ul>
         <button class="nav-hamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
     </div>
-</nav><main class="page"><p class="mod-eyebrow">MixelPixel Squid Game</p><h1>Stats</h1><p>Hier entsteht die neue Statistikseite. Welche Statistiken veröffentlicht werden, legen wir im nächsten Schritt fest.</p><a class="btn btn-secondary" href="event.html">Bisherige Events ansehen</a></main><footer><div class="container"><div class="footer-inner">
+</nav><main class="stats-page">
+    <header class="stats-intro">
+        <div class="stats-symbols" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><svg viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></svg><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3Z"/></svg></div>
+        <p class="mod-eyebrow">MixelPixel Squid Game</p><h1>Statistiken</h1>
+        <p>Jeder Spieler hat eine Geschichte. Finde deine.</p>
+    </header>
+    <form class="stats-search" id="stats-search" role="search" aria-label="Minecraft-Spieler suchen">
+        <label for="stats-name">Minecraft-Spielername</label>
+        <div class="stats-input-row"><input id="stats-name" type="text" placeholder="Dein Spielername …" autocomplete="off" spellcheck="false" maxlength="17" required aria-describedby="stats-message"><button type="submit" aria-label="Spieler suchen">→</button></div>
+        <div class="stats-edition-row"><label for="stats-edition">Edition</label><select id="stats-edition"><option value="java">Java</option><option value="bedrock">Bedrock</option></select><span>Bedrock auch mit .Name</span></div>
+        <p id="stats-message" class="stats-message" role="status"></p>
+        <p class="stats-search-note">Für deinen Skin wird der eingegebene Name an öffentliche Profildienste übermittelt: PlayerDB bzw. Geyser und MCHeads.</p>
+    </form>
+    <p class="stats-landing-note">Deine Event-Statistiken findest du künftig hier.</p>
+    <section id="stats-profile" class="stats-profile" hidden aria-labelledby="stats-player-name">
+        <header class="stats-profile-heading"><span class="stats-kicker">Spielerprofil</span><h2 id="stats-player-name"></h2><p id="stats-player-edition" class="stats-player-edition"></p></header>
+        <div class="stats-orbit"><div class="stats-column"><article class="stat-panel" style="--order:0"><div class="stat-panel-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 4 3 5-6 5 6 4-3-2 12H5Z"/><path d="M6 22h12"/></svg><span>Rang</span></div><strong aria-hidden="true">—</strong><small>Noch nicht verfügbar</small></article><article class="stat-panel" style="--order:1"><div class="stat-panel-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7v5c0 5 9 10 9 10s9-5 9-10V7Z"/><path d="m8 12 3 3 5-6"/></svg><span>Überlebte Runden</span></div><strong aria-hidden="true">—</strong><small>Noch nicht verfügbar</small></article><article class="stat-panel" style="--order:2"><div class="stat-panel-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0Z M7 5H3v3a4 4 0 0 0 4 4 M17 5h4v3a4 4 0 0 1-4 4 M12 15v6 M7 21h10"/></svg><span>Gewonnene Spiele</span></div><strong aria-hidden="true">—</strong><small>Noch nicht verfügbar</small></article></div>
+            <div class="stats-skin-stage" id="stats-skin-stage" aria-busy="false"><canvas id="stats-skin" role="img" aria-label="Minecraft-Spielerskin mit äußerer Skin-Ebene"></canvas><p class="stats-skin-status" id="stats-skin-status" role="status"></p></div>
+            <div class="stats-column"><article class="stat-panel" style="--order:3"><div class="stat-panel-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 4-5h8l4 5-8 13Z M4 8h16 M8 3l4 18 4-18"/></svg><span>Cosmetics</span></div><strong aria-hidden="true">—</strong><small>Noch nicht verfügbar</small></article><article class="stat-panel" style="--order:4"><div class="stat-panel-top"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="6" ry="5"/><ellipse cx="5" cy="9" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="21" cy="10" rx="2" ry="3"/></svg><span>Pets</span></div><strong aria-hidden="true">—</strong><small>Noch nicht verfügbar</small></article><article class="stat-panel" style="--order:5"><div class="stat-panel-top"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 4 16 4 16 0V6 M4 12c0 4 16 4 16 0"/></svg><span>Gespendetes Geld</span></div><strong aria-hidden="true">—</strong><small>Noch nicht verfügbar</small></article></div></div>
+        <p class="stats-data-note">Die Event-Statistiken werden später angebunden.<br>Bis dahin sind noch keine Werte verfügbar.</p>
+    </section>
+    <noscript><p>Bitte aktiviere JavaScript, um nach Spielern zu suchen und ihre Skins anzusehen.</p></noscript>
+</main><footer><div class="container"><div class="footer-inner">
     <div class="footer-brand"><span>MP</span>SQ – MixelPixel Squid Game</div>
-    <nav class="footer-nav" aria-label="Weitere Seiten"><a href="ueber-uns.html">Über uns</a><a href="event.html">Event</a><a href="stats.html">Stats</a><a href="team.html">Team</a><a href="mod.html">MPSQ Mod</a><a href="mixelpixel.html">MixelPixel</a><a href="sozial-media.html">Sozial Media</a></nav>
-    </div><div class="footer-bottom">&copy; 2026 MPSQ – MixelPixel Squid Game. Ein Projekt auf <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.</div></div></footer><script src="js/config.js"></script><script src="js/main.js?v=20261130-1"></script></body></html>
+    <nav class="footer-nav" aria-label="Weitere Seiten"><a href="/ueber-uns">Über uns</a><a href="/event">Event</a><a href="/stats">Stats</a><a href="/team">Team</a><a href="/mod">MPSQ Mod</a><a href="/mixelpixel">MixelPixel</a><a href="/sozial-media">Sozial Media</a></nav>
+    </div><div class="footer-bottom">&copy; 2026 MPSQ – MixelPixel Squid Game. Ein Projekt auf <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.</div></div></footer><script src="js/config.js"></script><script src="js/main.js?v=20261205-2"></script></body></html>

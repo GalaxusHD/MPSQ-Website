@@ -1,0 +1,58 @@
+Website-Update: Statistiken und kurze Adressen, 5. Dezember 2026
+
+Statistikseite
+- Einstieg unter /stats, Spielerprofile unter /stats/Spielername.
+- Java: 3–16 Zeichen, Buchstaben/Ziffern/Unterstrich.
+- Bedrock: Edition auswählen oder einen Punkt vor den Gamertag setzen.
+  Die Profiladresse enthält den Punkt, damit gleiche Java-/Bedrock-Namen
+  unterschieden werden. Leerzeichen werden in der Adresse kodiert.
+- Die sechs Statistikfelder sind ausdrücklich Platzhalter ohne Zahlen.
+  Es gibt noch keine Datenquelle und keine neue SQL-Migration.
+- Für die spätere Anbindung Spieler über Java-UUID bzw. Bedrock-XUID zuordnen,
+  nicht ausschließlich über veränderbare Namen. Fehlende Werte sind null;
+  ein echter Wert 0 darf später als 0 dargestellt werden.
+
+Skins und externe Dienste
+- Java-Identität: https://playerdb.co/api/player/minecraft/NAME
+- Bedrock-Identität: https://api.geysermc.org/v2/xbox/xuid/GAMERTAG
+- Bedrock-Skin: https://api.geysermc.org/v2/skin/XUID
+- Texturen: https://mc-heads.net/skin/IDENTIFIER
+- Namen werden erst beim Suchen bzw. Öffnen eines Spielerprofils übertragen.
+  Keine Kontodaten oder Mod-Zugangsschlüssel werden dafür verwendet.
+- Fehlende Profile, Zeitüberschreitungen und fehlende Bedrock-Skins ergeben
+  eine Meldung statt eines erfundenen Spieler-Skins. Bedrock-Skins müssen
+  im Geyser-Dienst verfügbar und als normale Minecraft-Skins darstellbar sein.
+- Die 3D-Ansicht verwendet lokal gespeichertes skinview3d 3.4.2 (MIT).
+  Quelle: https://github.com/bs-community/skinview3d
+  Download: offizielles npm-Archiv, SHA-512 gegen Registry-Integrität geprüft.
+  Bibliothek und Lizenzen liegen in js/vendor. Äußere Skin-Ebene ist aktiv.
+
+Kurze Adressen / Hosting
+- Interne Links verwenden /team, /event, /mod usw.; das Logo verweist auf /.
+- Die alten HTML-Dateien bleiben für bestehende Links erhalten. Beim Öffnen
+  wird die sichtbare Adresse auf die kurze Form normalisiert, inklusive Hash
+  und Query. Externe Links bleiben unverändert.
+- Die Seitenordner enthalten generierte index.html-Kopien für statisches
+  Hosting, auch GitHub Pages. Nach Änderungen an einer HTML-Datei im
+  Hauptverzeichnis immer ausführen: python tools/build-routes.py
+  Die erzeugten Ordner müssen mit hochgeladen werden.
+- Cloudflare Pages: _redirects liefert /stats/Spielername direkt aus.
+- GitHub Pages: 404.html leitet Spielerprofile an die Statistikseite weiter;
+  diese stellt die saubere Profiladresse wieder her. Der erste HTTP-Aufruf
+  einer solchen dynamischen Adresse liefert dort technisch einen 404-Status.
+  Für direkte HTTP-200-Antworten ist ein Host mit Rewrite-Unterstützung nötig.
+- Hosting ist wie bisher für die Wurzel der eigenen Domain eingerichtet.
+  Bei einem Unterordner-Hosting müssen die Basisadressen angepasst werden.
+- Eine lokale Vorschau mit Unterstützung für Spielerpfade wurde unter
+  http://127.0.0.1:8766 eingerichtet. Ein normaler statischer Server zeigt die
+  Hauptseiten; dynamische Spielerpfade benötigen Rewrite/404-Unterstützung.
+
+Weitere Änderungen
+- MPSQ-Logo als ICO/PNG-Favicon, zusätzlich Apple-Touch-Icon.
+- Startseiten-Abschluss verweist fest auf Über uns. Der ältere CTA-Inhalt
+  aus der öffentlichen Content-API überschreibt diesen Abschnitt nicht mehr.
+- Event-Abschluss verweist auf MPSQ Mod.
+- Team-Bewerbungsabschnitt mit eigenem Hintergrund und Trennlinien.
+
+Wichtig: Dieser Stand ist lokal vorbereitet. Er wurde nicht veröffentlicht.
+Bestehende Cloudflare- und Supabase-Dienste wurden nicht geändert.
