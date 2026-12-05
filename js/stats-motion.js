@@ -1,28 +1,35 @@
 (function (scope) {
     'use strict';
     const smooth = value => { const t = Math.max(0, Math.min(1, value)); return t * t * (3 - 2 * t); };
-    // Seconds of visible playback; all joints are reset for deterministic poses.
+    // Seconds of visible playback; deterministic joints also support reduced motion.
     function pose(player, seconds, reduced = false) {
         const skin = player.skin;
         player.position.set(0, 0, 0);
         player.rotation.set(0, -.15, 0);
         for (const part of ['head','body','rightArm','leftArm','rightLeg','leftLeg']) skin[part].rotation.set(0, 0, 0);
         if (reduced) return;
-        if (seconds < 1.25) {
-            const t = seconds / 1.25;
-            const settle = 1 - smooth(t);
-            const step = Math.sin(t * Math.PI * 4) * .65 * (1 - t);
-            player.position.x = -4 * settle;
-            player.position.y = Math.abs(Math.sin(t * Math.PI * 4)) * .7 * (1 - t);
-            player.rotation.y = -.15 + settle * .7;
-            skin.rightLeg.rotation.x = step;
-            skin.leftLeg.rotation.x = -step;
-            skin.rightArm.rotation.x = -step;
-            skin.leftArm.rotation.x = step;
-            skin.head.rotation.y = -settle * .25;
+
+        // Like the reference: a three-quarter reveal, with the head leading the
+        // body into a frontal pose. The arms settle without a walk or a wave.
+        const duration = 2.1;
+        if (seconds < duration) {
+            const t = Math.max(0, seconds) / duration;
+            const turn = smooth(t / .78);
+            const headTurn = smooth(t / .58);
+            const settle = Math.sin(Math.PI * t) * (1 - t);
+            player.rotation.y = -.15 + (1 - turn) * 1.15;
+            player.position.x = 1.8 * (1 - smooth(t));
+            player.position.y = .3 * settle;
+            skin.head.rotation.y = (turn - headTurn) * .55;
+            skin.head.rotation.x = -.07 * settle;
+            skin.body.rotation.z = .035 * settle;
+            skin.rightArm.rotation.x = -.18 * settle;
+            skin.leftArm.rotation.x = .18 * settle;
+            skin.rightArm.rotation.z = -.065 * smooth(t);
+            skin.leftArm.rotation.z = .065 * smooth(t);
             return;
         }
-        const idle = seconds - 1.25;
+        const idle = seconds - duration;
         const breath = Math.sin(idle * 1.7);
         player.position.y = breath * .12;
         player.rotation.z = Math.sin(idle * .7) * .018;
@@ -32,14 +39,6 @@
         skin.leftArm.rotation.z = .04 + (breath + 1) * .025;
         skin.rightArm.rotation.x = Math.sin(idle * 1.2) * .055;
         skin.leftArm.rotation.x = -Math.sin(idle * 1.2) * .055;
-        // First greeting, then an occasional wave in a 12-second idle loop.
-        const waveTime = idle < 2.4 ? idle : (idle - 2.4) % 12 - 8;
-        if (waveTime >= 0 && waveTime < 2.4) {
-            const lift = smooth(waveTime / .45) * (1 - smooth((waveTime - 1.8) / .6));
-            skin.rightArm.rotation.z -= lift * (2.15 + Math.sin(waveTime * 14) * .22);
-            skin.rightArm.rotation.x = -lift * .25;
-            skin.head.rotation.z = -lift * .08;
-        }
     }
     if (typeof module !== 'undefined' && module.exports) module.exports = {pose};
     else scope.MPSQStatsMotion = {pose};

@@ -33,9 +33,8 @@
         window.scrollTo({top: 0, behavior: 'instant'});
         profile.hidden = false;
         profile.classList.remove('is-entering');
-        // Restart the short reveal when switching between players.
-        void profile.offsetWidth;
-        profile.classList.add('is-entering');
+        // Wait for the skin so the character and panels enter together.
+        profile.classList.add('is-awaiting-skin');
         input.value = player.name;
         message.textContent = '';
         document.getElementById('stats-player-name').textContent = player.name;
@@ -69,6 +68,9 @@
             })]);
             if (request !== revision) return;
             viewer.playerObject.skin.setOuterLayerVisible(true);
+            profile.classList.remove('is-awaiting-skin');
+            void profile.offsetWidth;
+            profile.classList.add('is-entering');
             stage.classList.add('is-ready');
             let elapsed = 0;
             let previous = performance.now();
@@ -91,7 +93,11 @@
             skinStatus.textContent = error.name === 'AbortError' ? 'Das Laden dauert zu lange. Bitte suche den Namen erneut.' : (error.message || 'Der Skin ist gerade nicht verfügbar.');
         } finally {
             clearTimeout(timeout);
-            if (request === revision) stage.setAttribute('aria-busy', 'false');
+            if (request === revision) {
+                stage.setAttribute('aria-busy', 'false');
+                // Keep statistics readable even if the external skin service fails.
+                profile.classList.remove('is-awaiting-skin');
+            }
         }
     }
     function showLanding() {
