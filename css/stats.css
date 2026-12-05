@@ -13,9 +13,6 @@
 .stats-input-row input{min-width:0;flex:1;background:none;color:white;border:0;padding:13px 15px;font:inherit;outline:none}
 .stats-input-row button{border:0;border-radius:8px;background:var(--accent-red);color:white;min-width:48px;cursor:pointer;font:inherit;font-weight:700;padding:0 16px}
 .stats-input-row button:hover{background:#e31240}
-.stats-edition-row{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--text-muted);font-size:12px}
-.stats-edition-row label{margin:0;font-size:12px}
-.stats-edition-row select{background:#1c2128;color:white;border:1px solid #30363d;border-radius:6px;padding:5px 7px;font:inherit}
 .stats-message{min-height:22px;font-size:13px;margin-top:9px;color:#ff9eb6}
 .stats-search-note{color:var(--text-muted);font-size:11px;margin:10px 0;line-height:1.6}
 .stats-landing-note{position:absolute;top:610px;left:24px;right:24px;text-align:center;font-size:12px;letter-spacing:.03em;color:var(--text-muted)}
@@ -28,7 +25,6 @@
 .stats-profile-heading{text-align:center;margin:0 auto 30px;padding-top:0;max-width:440px}
 .stats-profile-heading .stats-kicker{color:var(--stats-mint);font-size:11px;letter-spacing:.23em;text-transform:uppercase}
 .stats-profile-heading h2{margin:8px 0;font-size:clamp(27px,4vw,40px);overflow-wrap:anywhere;letter-spacing:-.03em}
-.stats-player-edition{font-size:12px;color:var(--text-muted)}
 .stats-orbit{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:25px;align-items:center}
 .stats-column{display:grid;gap:17px}
 .stat-panel{position:relative;border:1px solid #30363d;background:linear-gradient(125deg,#1c2128,#141920);border-radius:14px;padding:21px 23px;min-height:115px}
@@ -56,3 +52,5 @@
 @media(max-width:800px){.stats-page{min-height:720px;padding:0 20px}.stats-intro{padding-top:120px}.stats-search{top:340px}.stats-landing-note{top:590px}.stats-page.is-profile .stats-search{left:20px;top:20px;width:min(345px,calc(100% - 40px))}.stats-profile{padding-top:210px}.stats-profile-heading{padding-top:0}.stats-orbit{gap:14px;grid-template-columns:1fr 1fr}.stats-skin-stage{grid-column:1/-1;grid-row:1;height:340px;width:280px;margin:auto}.stats-column{gap:12px}.stat-panel{padding:17px;min-height:114px}.stats-data-note{margin-top:24px}}
 @media(max-width:440px){.stats-intro{padding-top:105px}.stats-intro>p:last-child{font-size:15px}.stats-search{top:320px}.stats-profile{padding-top:210px}.stat-panel{padding:14px 12px}.stat-panel-top{font-size:12px;gap:7px}.stat-panel svg{width:17px;flex-shrink:0}.stats-profile-heading h2{font-size:28px}.stats-search-note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.stats-page *{animation:none!important;transition:none!important}}
+
+#stats-rank:not([aria-hidden]){font-size:clamp(18px,2.1vw,25px);color:var(--accent-pink);font-weight:600}
