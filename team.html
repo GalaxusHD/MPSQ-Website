@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Das MPSQ-Team – die Menschen hinter dem MixelPixel Squid Game.">
-    <link rel="stylesheet" href="css/style.css?v=20261130-1">
+    <link rel="stylesheet" href="css/style.css?v=20261205-1">
     <title>Team – MPSQ</title>
     <style>
         /* ── Team page layout ───────────────────────────────────── */
@@ -135,6 +135,7 @@
             .team-member-separator { height: 158px; }
         }
     </style>
+    <script src="js/site-media.js?v=20261205-1" defer></script>
 </head>
 <body>
 
@@ -171,10 +172,8 @@
         <div class="container">
             <div class="team-page-title">Das Team</div>
 
-            <div id="team-loading" style="text-align:center;padding:40px 0;">
-                <p style="color:var(--text-secondary);">Lade Team…</p>
-            </div>
-            <div id="team-content" style="display:none;"></div>
+            <div id="team-content"><div class="rank-section"><div class="rank-heading"><span class="rank-heading-label">Frontman</span><span class="rank-heading-line"></span></div><div class="rank-members-row"><a href="https://www.mixelpixel.net/stats/_JustJuli_" class="team-member-card" target="_blank" rel="noopener noreferrer" title="_JustJuli_"><img src="assets/images/team/_justjuli_.webp" width="150" height="150" alt="_JustJuli_" class="team-member-img" loading="eager"><span class="team-member-name">_JustJuli_</span><span class="team-member-subrank">Gründer</span></a></div></div><div class="rank-section"><div class="rank-heading"><span class="rank-heading-label">Quadrat</span><span class="rank-heading-line"></span></div><div class="rank-members-row"><a href="https://www.mixelpixel.net/stats/BobbyFourFour" class="team-member-card" target="_blank" rel="noopener noreferrer" title="BobbyFourFour"><img src="assets/images/team/bobbyfourfour.webp" width="150" height="150" alt="BobbyFourFour" class="team-member-img" loading="eager"><span class="team-member-name">BobbyFourFour</span><span class="team-member-subrank">Gründer</span></a><a href="https://www.mixelpixel.net/stats/Galaxus_HD" class="team-member-card" target="_blank" rel="noopener noreferrer" title="Galaxus_HD"><img src="assets/images/team/galaxus_hd.webp" width="150" height="150" alt="Galaxus_HD" class="team-member-img" loading="eager"><span class="team-member-name">Galaxus_HD</span><span class="team-member-subrank">Gesamtleitung</span></a><a href="https://www.mixelpixel.net/stats/Sir_JulRed" class="team-member-card" target="_blank" rel="noopener noreferrer" title="Sir_JulRed"><img src="assets/images/team/sir_julred.webp" width="150" height="150" alt="Sir_JulRed" class="team-member-img" loading="eager"><span class="team-member-name">Sir_JulRed</span><span class="team-member-subrank">Leitung Dreiecke</span></a></div></div><div class="rank-section"><div class="rank-heading"><span class="rank-heading-label">Dreieck</span><span class="rank-heading-line"></span></div><div class="rank-members-row"><a href="https://www.mixelpixel.net/stats/Epicblue2006" class="team-member-card" target="_blank" rel="noopener noreferrer" title="Epicblue2006"><img src="assets/images/team/epicblue2006.webp" width="150" height="150" alt="Epicblue2006" class="team-member-img" loading="eager"><span class="team-member-name">Epicblue2006</span></a><a href="https://www.mixelpixel.net/stats/PizzaJano2010" class="team-member-card" target="_blank" rel="noopener noreferrer" title="PizzaJano2010"><img src="assets/images/team/pizzajano2010.webp" width="150" height="150" alt="PizzaJano2010" class="team-member-img" loading="eager"><span class="team-member-name">PizzaJano2010</span></a><a href="https://www.mixelpixel.net/stats/Speedy_808" class="team-member-card" target="_blank" rel="noopener noreferrer" title="Speedy_808"><img src="assets/images/team/speedy_808.webp" width="150" height="150" alt="Speedy_808" class="team-member-img" loading="eager"><span class="team-member-name">Speedy_808</span></a><a href="https://www.mixelpixel.net/stats/xVermxsster" class="team-member-card" target="_blank" rel="noopener noreferrer" title="xVermxsster"><img src="assets/images/team/xvermxsster.webp" width="150" height="150" alt="xVermxsster" class="team-member-img" loading="eager"><span class="team-member-name">xVermxsster</span></a></div></div><div class="rank-section"><div class="rank-heading"><span class="rank-heading-label">Kreis</span><span class="rank-heading-line"></span></div><div class="rank-members-row"><a href="https://www.mixelpixel.net/stats/Dino_Lucas" class="team-member-card" target="_blank" rel="noopener noreferrer" title="Dino_Lucas"><img src="assets/images/team/dino_lucas.webp" width="150" height="150" alt="Dino_Lucas" class="team-member-img" loading="eager"><span class="team-member-name">Dino_Lucas</span></a><a href="https://www.mixelpixel.net/stats/TheRedstoner2011" class="team-member-card" target="_blank" rel="noopener noreferrer" title="TheRedstoner2011"><img src="assets/images/team/theredstoner2011.webp" width="150" height="150" alt="TheRedstoner2011" class="team-member-img" loading="eager"><span class="team-member-name">TheRedstoner2011</span><span class="team-member-subrank">Leitung Kreise</span></a></div></div></div>
+            <p id="team-status" role="status" hidden></p>
         </div>
     </section>
 
@@ -199,132 +198,6 @@
     <script src="js/api-config.js"></script>
     <script src="js/config.js"></script>
     <script src="js/main.js?v=20261130-1"></script>
-    <script>
-        const RANK_ORDER = ['Frontman', 'Quadrat', 'Dreieck', 'Kreis'];
-        const RANK_INDEX = Object.fromEntries(RANK_ORDER.map((rank, idx) => [rank, idx]));
-
-        function compareTeamMembers(a, b) {
-            const rankDiff = (RANK_INDEX[a?.rank] ?? RANK_ORDER.length) - (RANK_INDEX[b?.rank] ?? RANK_ORDER.length);
-            if (rankDiff !== 0) return rankDiff;
-            return String(a?.name || '').localeCompare(String(b?.name || ''), 'de', { sensitivity: 'base' });
-        }
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function applyRowSeparators(rowEl) {
-            if (!rowEl) return;
-            rowEl.querySelectorAll('.team-member-separator').forEach(el => el.remove());
-            const cards = Array.from(rowEl.querySelectorAll('.team-member-card'));
-            const cardOffsets = cards.map(card => card.offsetTop);
-            for (let i = 1; i < cards.length; i += 1) {
-                if (cardOffsets[i] !== cardOffsets[i - 1]) continue;
-                const sep = document.createElement('span');
-                sep.className = 'team-member-separator';
-                rowEl.insertBefore(sep, cards[i]);
-            }
-        }
-        let applyAllSeparatorsRef = null;
-        let separatorsResizeBound = false;
-
-        document.addEventListener('DOMContentLoaded', async () => {
-            const loading = document.getElementById('team-loading');
-            const content = document.getElementById('team-content');
-
-            try {
-                // Load from Worker API (public read)
-                const res = await fetch(`${window.API_BASE_URL}/api/team-members`);
-
-                if (!res.ok) throw new Error(`Worker error: ${res.status}`);
-                const out = await res.json();
-                // Worker returns { data: [...] }; accept both shapes for backwards compatibility
-                const members = (Array.isArray(out) ? out : (out.data || [])).slice().sort(compareTeamMembers);
-
-                if (!members || members.length === 0) {
-                    loading.innerHTML = '<p style="color:var(--text-secondary);">Noch keine Teammitglieder vorhanden.</p>';
-                    return;
-                }
-
-                // Group by rank
-                const grouped = {};
-                members.forEach(m => {
-                    (grouped[m.rank] = grouped[m.rank] || []).push(m);
-                });
-
-                let html = '';
-                RANK_ORDER.forEach(rank => {
-                    const rankMembers = grouped[rank];
-                    if (!rankMembers || rankMembers.length === 0) return;
-
-                    html += `<div class="rank-section">`;
-
-                    // Rank heading bar
-                    html += `
-                        <div class="rank-heading">
-                            <span class="rank-heading-label">${escapeHtml(rank)}</span>
-                            <span class="rank-heading-line"></span>
-                        </div>`;
-
-                    // Members row
-                    html += `<div class="rank-members-row">`;
-                    rankMembers.forEach((m) => {
-                        const imgSrc = m.image_url
-                            ? escapeHtml(m.image_url)
-                            : 'assets/images/mpsq-logo.png';
-                        const profileUrl = m.name
-                            ? `https://mixelpixel.net/profil/${encodeURIComponent(m.name)}`
-                            : 'https://mixelpixel.net';
-                        html += `
-                            <a href="${escapeHtml(profileUrl)}"
-                               class="team-member-card"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               title="${escapeHtml(m.name)}">
-                                <img
-                                    src="${imgSrc}"
-                                    alt="${escapeHtml(m.name)}"
-                                    class="team-member-img"
-                                    loading="lazy"
-                                >
-                                <span class="team-member-name">${escapeHtml(m.name)}</span>
-                                ${m.subrank ? `<span class="team-member-subrank">${escapeHtml(m.subrank)}</span>` : ''}
-                            </a>`;
-                    });
-                    html += `</div>`; // rank-members-row
-
-                    html += `</div>`; // rank-section
-                });
-
-                content.innerHTML = html;
-                const applyAllSeparators = () => {
-                    content.querySelectorAll('.rank-members-row').forEach(applyRowSeparators);
-                };
-                applyAllSeparatorsRef = applyAllSeparators;
-                applyAllSeparators();
-                if (!separatorsResizeBound) {
-                    let resizeTimer;
-                    window.addEventListener('resize', () => {
-                        clearTimeout(resizeTimer);
-                        resizeTimer = setTimeout(() => {
-                            if (applyAllSeparatorsRef) applyAllSeparatorsRef();
-                        }, 100);
-                    });
-                    separatorsResizeBound = true;
-                }
-                loading.style.display = 'none';
-                content.style.display = 'block';
-
-            } catch (err) {
-                console.error('Team load error:', err);
-                loading.innerHTML = '<p style="color:var(--text-secondary);">Team kann momentan nicht geladen werden.</p>';
-            }
-        });
-    </script>
+    <script src="js/team.js?v=20261205-1"></script>
 </body>
 </html>

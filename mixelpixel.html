@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="MixelPixel – Projekte und Server-Informationen.">
-    <link rel="stylesheet" href="css/style.css?v=20261130-1">
+    <link rel="stylesheet" href="css/style.css?v=20261205-1">
     <title>MixelPixel – MPSQ</title>
+    <script src="js/site-media.js?v=20261205-1" defer></script>
 </head>
 <body>
 
@@ -36,16 +37,13 @@
                 <img src="assets/images/Logo.png" alt="MixelPixel Logo" class="hero-logo-img">
             </div>
             <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;">
-                <span id="mx-hero-title"><span class="mixel-text">Mixel</span><span class="pixel-text">Pixel</span></span>
+                <span id="mx-hero-title">Das Netzwerk hinter MixelPixel SquidGame</span>
             </h1>
-            <p id="mx-hero-subtitle" style="color:var(--text-secondary);font-size:1.05rem;max-width:520px;margin:0 auto;"></p>
+            <p id="mx-hero-subtitle" style="color:var(--text-secondary);font-size:1.05rem;max-width:520px;margin:0 auto;">MixelPixel Squid Game wurde von Spielern eines Minecraft Servers gegründet, jedoch ist MixelPixel so viel mehr als nur der Boden auf dem MPSQ ihre Basis errichtet haben.</p>
             <!-- Placeholder for a future hero banner image -->
             <div style="max-width:640px;margin:28px auto 0;position:relative;">
-                <img id="mx-hero-image" alt="MixelPixel Hero Banner" style="width:100%;height:auto;display:none;border-radius:var(--radius-md);">
-                <div id="mx-hero-image-placeholder" class="img-placeholder" aria-hidden="true">
-                    <span class="img-placeholder-icon">🖼</span>
-                    <span>Hero-Banner folgt</span>
-                </div>
+                <img src="assets/images/mixelpixel/hero.webp" width="2048" height="339" loading="eager" id="mx-hero-image" alt="MixelPixel Hero Banner" style="width:100%;height:auto;display:block;border-radius:var(--radius-md);">
+                
             </div>
         </div>
     </div>
@@ -59,13 +57,14 @@
             </div>
             <div style="max-width:760px;margin:0 auto;">
                 <div style="background:var(--bg-secondary);border:2px dashed var(--border-default);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;min-height:160px;color:var(--text-secondary);font-size:0.9rem;gap:8px;margin-bottom:24px;position:relative;overflow:hidden;">
-                    <img id="mx-about-image" alt="Was ist MixelPixel Bild" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none;">
-                    <div id="mx-about-image-placeholder" style="display:flex;align-items:center;gap:8px;">
-                        <span style="font-size:1.5rem;">🖼</span> <span>Bild folgt</span>
-                    </div>
+                    <img src="assets/images/mixelpixel/about.webp" width="2560" height="1334" loading="eager" id="mx-about-image" alt="Was ist MixelPixel Bild" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;">
+                    
                 </div>
-                <p id="mx-about-p1" style="color:var(--text-secondary);line-height:1.8;margin-bottom:20px;"></p>
-                <p id="mx-about-p2" style="color:var(--text-secondary);line-height:1.8;"></p>
+                <p id="mx-about-p1" style="color:var(--text-secondary);line-height:1.8;margin-bottom:20px;">MixelPixel ist ein deutsches Minecraft-Netzwerk, welches mit der neusten Java und Bedrock Version von Minecraft betreten werden kann.
+
+Es zeichnet sich durch seine einzigartig konfigurierten und optimierten Spielmodi aus, die ein freundliches Miteinander ermöglichen. Der Server ist am 17. Mai 2019 gegründet worden und kann sich seither an einer stetig wachsenden Community erfreuen.</p>
+                <p id="mx-about-p2" style="color:var(--text-secondary);line-height:1.8;">Vor allem setzt MixelPixel auf den Spielmodi Citybuild, eine Modus, wo man sich bestimmte Plots in verschiedenen Größen aneignen kann um darauf wunderschöne Bauwerke zu kreieren.
+Auch durch Handel, wie Shops, aber auch viele andere Dinge wie stetige Events, machen den Alltag auf MixelPixel täglich, zu etwas neuem.</p>
             </div>
         </div>
     </section>
@@ -82,17 +81,15 @@
                 <!-- MPSQ – Squid Game -->
                 <div class="card">
                     <div style="background:var(--bg-tertiary);border-bottom:1px solid var(--border-default);border-radius:var(--radius-md) var(--radius-md) 0 0;display:flex;align-items:center;justify-content:center;min-height:120px;color:var(--text-secondary);font-size:0.85rem;gap:6px;position:relative;overflow:hidden;">
-                        <img id="mx-project-1-image" alt="Projektbild MPSQ" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none;">
-                        <div id="mx-project-1-image-placeholder" style="display:flex;align-items:center;gap:6px;">
-                            <span style="font-size:1.25rem;">🖼</span> <span>Bild folgt</span>
-                        </div>
+                        <img src="assets/images/mixelpixel/project-1.webp" width="1250" height="500" loading="eager" id="mx-project-1-image" alt="Projektbild MPSQ" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;">
+                        
                     </div>
                     <div style="padding-top:16px;">
                         <div class="mx-project-heading">
                             <span class="mx-project-emoji">🦑</span>
-                            <h3 id="mx-project-1-title" class="mx-project-title"></h3>
+                            <h3 id="mx-project-1-title" class="mx-project-title">MP Squid Game</h3>
                         </div>
-                        <p id="mx-project-1-text" style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;margin-bottom:16px;"></p>
+                        <p id="mx-project-1-text" style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;margin-bottom:16px;">MixelPixel Squid Game ist eines der größten und aufwendigsten Spielerevents auf Mixel. Durch mega Bauten und komplizierten Redstone Techniken und einem hohen Preisgeld, versuchen wir den Spielern das bestmögliche Erlebnis zu geben.</p>
                         <a id="mx-project-1-button" href="index.html" class="btn btn-primary" style="display:inline-block;">Mehr erfahren →</a>
                     </div>
                 </div>
@@ -100,17 +97,15 @@
                 <!-- Mord im Kekscafé -->
                 <div class="card">
                     <div style="background:var(--bg-tertiary);border-bottom:1px solid var(--border-default);border-radius:var(--radius-md) var(--radius-md) 0 0;display:flex;align-items:center;justify-content:center;min-height:120px;color:var(--text-secondary);font-size:0.85rem;gap:6px;position:relative;overflow:hidden;">
-                        <img id="mx-project-2-image" alt="Projektbild Mord im Kekscafé" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none;">
-                        <div id="mx-project-2-image-placeholder" style="display:flex;align-items:center;gap:6px;">
-                            <span style="font-size:1.25rem;">🖼</span> <span>Bild folgt</span>
-                        </div>
+                        <img src="assets/images/mixelpixel/project-2.webp" width="1250" height="500" loading="eager" id="mx-project-2-image" alt="Projektbild Mord im Kekscafé" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;">
+                        
                     </div>
                     <div style="padding-top:16px;">
                         <div class="mx-project-heading">
                             <span class="mx-project-emoji">🔍</span>
-                            <h3 id="mx-project-2-title" class="mx-project-title"></h3>
+                            <h3 id="mx-project-2-title" class="mx-project-title">Mord im Kekscafé</h3>
                         </div>
-                        <p id="mx-project-2-text" style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;margin-bottom:16px;"></p>
+                        <p id="mx-project-2-text" style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;margin-bottom:16px;">Ein Mord am helllichten Tag, keiner hat etwas gesehen und noch gibt es eine Spur, kann der Polizeichef und der Detektiv den Fall aufklären?</p>
                         <a id="mx-project-2-button" href="https://www.youtube.com/@Harryron" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-block;">Zum Kanal →</a>
                     </div>
                 </div>
@@ -118,17 +113,15 @@
                 <!-- Stadtbauprojekt Langweid -->
                 <div class="card">
                     <div style="background:var(--bg-tertiary);border-bottom:1px solid var(--border-default);border-radius:var(--radius-md) var(--radius-md) 0 0;display:flex;align-items:center;justify-content:center;min-height:120px;color:var(--text-secondary);font-size:0.85rem;gap:6px;position:relative;overflow:hidden;">
-                        <img id="mx-project-3-image" alt="Projektbild Stadtbauprojekt Langweid" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none;">
-                        <div id="mx-project-3-image-placeholder" style="display:flex;align-items:center;gap:6px;">
-                            <span style="font-size:1.25rem;">🖼</span> <span>Bild folgt</span>
-                        </div>
+                        <img src="assets/images/mixelpixel/project-3.webp" width="1250" height="651" loading="eager" id="mx-project-3-image" alt="Projektbild Stadtbauprojekt Langweid" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;">
+                        
                     </div>
                     <div style="padding-top:16px;">
                         <div class="mx-project-heading">
                             <span class="mx-project-emoji">🏙️</span>
-                            <h3 id="mx-project-3-title" class="mx-project-title"></h3>
+                            <h3 id="mx-project-3-title" class="mx-project-title">Wohnbau Langweid</h3>
                         </div>
-                        <p id="mx-project-3-text" style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;margin-bottom:16px;"></p>
+                        <p id="mx-project-3-text" style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;margin-bottom:16px;">Das wohl größte Stadtprojekt auf Mixel mit einer jahrenlangen Geschichte.</p>
                         <a id="mx-project-3-button" href="https://www.youtube.com/watch?v=Vl2hfL7_nlU" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-block;">Video ansehen →</a>
                     </div>
                 </div>
@@ -183,48 +176,6 @@
     <script src="js/api-config.js"></script>
     <script src="js/main.js?v=20261130-1"></script>
     <script>
-        function normalizeImageUrl(raw) {
-            const value = String(raw || '').trim();
-            if (!value) return '';
-            try {
-                const parsed = new URL(value, window.location.origin);
-                if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
-                const decodedPath = decodeURIComponent(parsed.pathname || '');
-                if (decodedPath.split('/').some(segment => segment === '..')) return '';
-                return parsed.href;
-            } catch {
-                return '';
-            }
-        }
-
-        function applyImage(imageId, placeholderId, rawUrl) {
-            const img = document.getElementById(imageId);
-            const placeholder = document.getElementById(placeholderId);
-            if (!img || !placeholder) return;
-            const safeUrl = normalizeImageUrl(rawUrl);
-            if (safeUrl) {
-                img.src = safeUrl;
-                img.style.display = 'block';
-                placeholder.style.display = 'none';
-            } else {
-                img.removeAttribute('src');
-                img.style.display = 'none';
-                placeholder.style.display = 'flex';
-            }
-        }
-
-        function renderMixelpixelImages(data) {
-            const d = data || {};
-            const hero = d.hero || {};
-            applyImage('mx-hero-image', 'mx-hero-image-placeholder', hero.image_url || hero.imageUrl);
-            const aboutImage = d?.about?.image_url || d?.about?.imageUrl;
-            const projects = Array.isArray(d?.projects) ? d.projects : [];
-            applyImage('mx-about-image', 'mx-about-image-placeholder', aboutImage);
-            applyImage('mx-project-1-image', 'mx-project-1-image-placeholder', projects[0]?.image_url || projects[0]?.imageUrl);
-            applyImage('mx-project-2-image', 'mx-project-2-image-placeholder', projects[1]?.image_url || projects[1]?.imageUrl);
-            applyImage('mx-project-3-image', 'mx-project-3-image-placeholder', projects[2]?.image_url || projects[2]?.imageUrl);
-        }
-
         function renderMixelpixelText(data) {
             const d = data || {};
             const hero = d.hero || {};
@@ -263,7 +214,6 @@
                 const out = await res.json();
                 const apiVal = out?.data?.value ?? out?.data;
                 if (apiVal) {
-                    renderMixelpixelImages(apiVal);
                     renderMixelpixelText(apiVal);
                 }
             } catch (err) {
