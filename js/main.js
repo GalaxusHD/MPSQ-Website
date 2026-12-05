@@ -4,11 +4,11 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // Set active nav link based on current page
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const currentPage = '/' + (window.location.pathname.split('/').filter(Boolean)[0] || '').replace(/\.html$/, '').replace(/^index$/, '');
     const navLinks = document.querySelectorAll('.nav-links a');
     navLinks.forEach(link => {
         const href = link.getAttribute('href');
-        if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+        if (href === currentPage) {
             link.classList.add('active');
             link.setAttribute('aria-current', 'page');
             link.closest('.nav-more')?.classList.add('active');
