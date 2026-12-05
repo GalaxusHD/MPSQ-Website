@@ -1638,3 +1638,7 @@ footer {
 #games-grid h3 { margin-bottom: 8px; font-weight: 700; }
 #games-grid p { color: var(--text-secondary); font-size: .875rem; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .nav-more summary::after { transition: none; } }
+
+/* Separate the team invitation from the member list and footer. */
+.team-join-section{border-top:1px solid var(--border-default);border-bottom:1px solid var(--border-default)}
+.team-join-section+footer{background:var(--bg-primary);border-top:0}
