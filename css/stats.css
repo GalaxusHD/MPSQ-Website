@@ -42,11 +42,15 @@
 .stats-skin-stage.is-ready .stats-skin-status{display:none}
 .stats-data-note{text-align:center;font-size:12px;color:var(--text-muted);margin:34px auto 0;max-width:600px;line-height:1.8}
 .stats-data-note::before{content:"";display:block;width:35px;height:2px;background:var(--accent-red);margin:0 auto 17px}
-.stats-profile.is-entering .stat-panel{animation:stats-reveal .65s both;animation-delay:calc(.12s + var(--order)*.09s)}
+.stats-profile.is-awaiting-skin .stat-panel{opacity:0}
+.stats-profile.is-entering .stat-panel{animation:stats-reveal .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.25s + var(--order)*.16s)}
+.stats-profile.is-entering .stat-panel::after{content:"";position:absolute;left:23px;right:23px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent-pink),transparent);transform-origin:left;animation:stats-accent 1s both;animation-delay:calc(.4s + var(--order)*.16s)}
+.stats-profile.is-entering .stats-column:last-child .stat-panel::after{background:linear-gradient(90deg,transparent,var(--stats-mint),transparent)}
+@keyframes stats-accent{0%{opacity:0;transform:scaleX(0)}40%{opacity:.8}100%{opacity:0;transform:scaleX(1)}}
 .stats-profile.is-entering .stats-profile-heading{animation:stats-heading .6s both}
-@keyframes stats-reveal{from{opacity:0;transform:translateX(var(--slide,25px))}to{opacity:1;transform:translateX(0)}}
+@keyframes stats-reveal{from{opacity:0;transform:translateX(var(--slide,55px))}to{opacity:1;transform:translateX(0)}}
 @keyframes stats-heading{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.stats-column:first-child{--slide:-25px}
+.stats-column:first-child{--slide:-55px}
 .stats-page button:focus-visible,.stats-page select:focus-visible{outline:2px solid var(--stats-mint);outline-offset:3px}
 @media(min-width:1000px){.stats-profile{padding-top:130px}.stats-profile-heading{padding-top:10px}}
 @media(max-width:800px){.stats-page{min-height:720px;padding:0 20px}.stats-intro{padding-top:120px}.stats-search{top:340px}.stats-landing-note{top:590px}.stats-page.is-profile .stats-search{left:20px;top:20px;width:min(345px,calc(100% - 40px))}.stats-profile{padding-top:210px}.stats-profile-heading{padding-top:0}.stats-orbit{gap:14px;grid-template-columns:1fr 1fr}.stats-skin-stage{grid-column:1/-1;grid-row:1;height:340px;width:280px;margin:auto}.stats-column{gap:12px}.stat-panel{padding:17px;min-height:114px}.stats-data-note{margin-top:24px}}
