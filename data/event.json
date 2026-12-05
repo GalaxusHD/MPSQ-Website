@@ -24,38 +24,17 @@
         "badgeClass": "badge-red"
       },
       {
-        "icon": "🪢",
-        "title": "Tauziehen",
-        "text": "Zwei Teams, eine Angel pro Person. Das letzte Team, dessen Spieler nicht heruntergeangelt wurden, gewinnt.",
-        "badge": "Flexibilität",
-        "badgeClass": "badge-red"
-      },
-      {
-        "icon": "⚪",
-        "title": "Murmelspiel",
-        "text": "10 Murmeln pro Spieler im Zweikampf. Nur wer am Ende alle 20 hat, gewinnt.",
-        "badge": "Strategie",
-        "badgeClass": "badge-red"
-      },
-      {
-        "icon": "🎪",
-        "title": "Trittsteinspiel",
-        "text": "Zwei Plattformen, eine sichere und eine unsichere. Wer es schafft, die andere Seite zu erreichen, gewinnt.",
-        "badge": "Glück",
-        "badgeClass": "badge-red"
-      },
-      {
-        "icon": "🦑",
-        "title": "Tintenfischspiel",
-        "text": "Nur einer kann gewinnen!",
-        "badge": "Strategie",
-        "badgeClass": "badge-red"
-      },
-      {
         "icon": "🦵",
         "title": "Sechsbein",
         "text": "Zu fünft müsst ihr insgesamt 5 Minispiele in kurzer Zeit absolvieren.",
         "badge": "Teamwork",
+        "badgeClass": "badge-red"
+      },
+      {
+        "icon": "🪢",
+        "title": "Tauziehen",
+        "text": "Zwei Teams, eine Angel pro Person. Das letzte Team, dessen Spieler nicht heruntergeangelt wurden, gewinnt.",
+        "badge": "Flexibilität",
         "badgeClass": "badge-red"
       },
       {
@@ -66,6 +45,13 @@
         "badgeClass": "badge-red"
       },
       {
+        "icon": "⚪",
+        "title": "Murmelspiel",
+        "text": "10 Murmeln pro Spieler im Zweikampf. Nur wer am Ende alle 20 hat, gewinnt.",
+        "badge": "Strategie",
+        "badgeClass": "badge-red"
+      },
+      {
         "icon": "🔍",
         "title": "Verstecken spielen",
         "text": "Versteckt euch, ehe sie euch fangen!",
@@ -73,10 +59,24 @@
         "badgeClass": "badge-red"
       },
       {
+        "icon": "🎪",
+        "title": "Trittsteinspiel",
+        "text": "Zwei Plattformen, eine sichere und eine unsichere. Wer es schafft, die andere Seite zu erreichen, gewinnt.",
+        "badge": "Glück",
+        "badgeClass": "badge-red"
+      },
+      {
         "icon": "🎎",
         "title": "Seilspringen",
         "text": "Kommt unbeschadet auf die andere Seite, ohne vom Weg abzukommen.",
         "badge": "Geschick",
+        "badgeClass": "badge-red"
+      },
+      {
+        "icon": "🦑",
+        "title": "Tintenfischspiel",
+        "text": "Nur einer kann gewinnen!",
+        "badge": "Strategie",
         "badgeClass": "badge-red"
       },
       {

@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "title": "Das Netzwerk hinter MixelPixel SquidGame",
+    "subtitle": "MixelPixel Squid Game wurde von Spielern eines Minecraft Servers gegründet, jedoch ist MixelPixel so viel mehr als nur der Boden auf dem MPSQ ihre Basis errichtet haben.",
+    "image_url": "assets/images/mixelpixel/hero.webp"
+  },
+  "about": {
+    "paragraphs": [
+      "MixelPixel ist ein deutsches Minecraft-Netzwerk, welches mit der neusten Java und Bedrock Version von Minecraft betreten werden kann.\n\nEs zeichnet sich durch seine einzigartig konfigurierten und optimierten Spielmodi aus, die ein freundliches Miteinander ermöglichen. Der Server ist am 17. Mai 2019 gegründet worden und kann sich seither an einer stetig wachsenden Community erfreuen.",
+      "Vor allem setzt MixelPixel auf den Spielmodi Citybuild, eine Modus, wo man sich bestimmte Plots in verschiedenen Größen aneignen kann um darauf wunderschöne Bauwerke zu kreieren.\nAuch durch Handel, wie Shops, aber auch viele andere Dinge wie stetige Events, machen den Alltag auf MixelPixel täglich, zu etwas neuem."
+    ],
+    "image_url": "assets/images/mixelpixel/about.webp"
+  },
+  "projects": [
+    {
+      "title": "MP Squid Game",
+      "text": "MixelPixel Squid Game ist eines der größten und aufwendigsten Spielerevents auf Mixel. Durch mega Bauten und komplizierten Redstone Techniken und einem hohen Preisgeld, versuchen wir den Spielern das bestmögliche Erlebnis zu geben.",
+      "button": {
+        "label": "",
+        "href": ""
+      },
+      "image_url": "assets/images/mixelpixel/project-1.webp"
+    },
+    {
+      "title": "Mord im Kekscafé",
+      "text": "Ein Mord am helllichten Tag, keiner hat etwas gesehen und noch gibt es eine Spur, kann der Polizeichef und der Detektiv den Fall aufklären?",
+      "button": {
+        "label": "",
+        "href": ""
+      },
+      "image_url": "assets/images/mixelpixel/project-2.webp"
+    },
+    {
+      "title": "Wohnbau Langweid",
+      "text": "Das wohl größte Stadtprojekt auf Mixel mit einer jahrenlangen Geschichte.",
+      "button": {
+        "label": "",
+        "href": ""
+      },
+      "image_url": "assets/images/mixelpixel/project-3.webp"
+    }
+  ]
+}

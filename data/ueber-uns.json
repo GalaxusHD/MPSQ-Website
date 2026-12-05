@@ -11,26 +11,32 @@
       "Hochwertige Custom-Maps und Minispiele",
       "Professionelle Event-Organisation durch unser Team",
       "Exklusive Preise und Auszeichnungen für die Besten"
-    ]
+    ],
+    "image_url": "assets/images/ueber-uns-arena.webp"
   },
   "mission": {
     "title": "Unsere Mission",
-    "subtitle": "Was uns antreibt und was wir erreichen wollen",
+    "subtitle": "Was wollen wir erreichen?",
     "cards": [
       {
-        "icon": "🌟",
-        "title": "Einzigartiges Erlebnis",
-        "text": "Wir wollen unvergessliche Momente schaffen, die Spieler lange in Erinnerung behalten."
+        "icon": "✨",
+        "title": "Spaß",
+        "text": "Spaß für dich und deine Freunde!"
       },
       {
-        "icon": "🤝",
-        "title": "Community First",
-        "text": "Die Community ist der Kern von MPSQ. Ohne euch wäre das alles nichts."
+        "icon": "🦸",
+        "title": "Aktion",
+        "text": "Ein unvergesslicher Abend"
       },
       {
-        "icon": "📈",
-        "title": "Wachstum",
-        "text": "Wir wachsen stetig und verbessern uns mit jedem Event – für euch und mit euch."
+        "icon": "🐲",
+        "title": "Alternative zum Drachenkampf",
+        "text": "Unser großes Ziel ist es, eine Alternative zum Drachenkampf zu sein, ein Event, dass immer 2 Wochen Abstand vom Drachenkampf stattfindet."
+      },
+      {
+        "icon": "🤑",
+        "title": "Money",
+        "text": "Unser finanzielles Ziel ist es, jeden Monat eine Million Münzen zu verlosen."
       }
     ]
   },
