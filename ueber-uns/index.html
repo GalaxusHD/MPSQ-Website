@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<base href="/ueber-uns">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Erfahre mehr über das MPSQ-Projekt – MixelPixel Squid Game.">
+    <link rel="stylesheet" href="css/style.css?v=20261205-2">
+    <title>Über uns – MPSQ</title>
+    <script src="js/site-media.js?v=20261205-1" defer></script>
+<link rel="icon" href="/favicon.ico?v=20261205-2" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/assets/images/favicon-32.png?v=20261205-2" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<script src="/js/clean-urls.js?v=20261205-2"></script>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" aria-label="Hauptnavigation">
+    <div class="container">
+        <a href="/" class="nav-logo" aria-label="MPSQ – Startseite"><img src="assets/images/mpsq-logo.png" alt="MPSQ" class="nav-logo-img"></a>
+        <ul class="nav-links" id="main-navigation">
+            <li><a href="/ueber-uns">Über uns</a></li>
+            <li><a href="/event">Event</a></li>
+            <li><a href="/stats">Stats</a></li>
+            <li><a href="/team">Team</a></li>
+            <li><a href="/mod">MPSQ Mod</a></li>
+            <li class="nav-more"><details><summary>Mehr</summary><ul class="nav-submenu">
+                <li><a href="/bewerben">Bewerben</a></li>
+                <li><a href="/mixelpixel">MixelPixel</a></li>
+                <li><a href="/sozial-media">Sozial Media</a></li>
+            </ul></details></li>
+        </ul>
+        <button class="nav-hamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="container">
+            <h1>Über <span style="color:var(--accent-red)">uns</span></h1>
+            <p id="hero-subtitle">Erfahre mehr über das MPSQ-Projekt und unsere Mission.</p>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual about-arena">
+                    <img id="about-image" src="assets/images/ueber-uns-arena.webp" width="2560" height="1334" loading="eager" fetchpriority="high" alt="Die Arena für Rotes Licht, grünes Licht auf MixelPixel" style="width:100%;height:auto;border-radius:var(--radius-xl);display:block;">
+                </div>
+                <div class="about-text" id="about-text"><h2>Was ist MPSQ, wer sind wir?</h2><p>Wir sind eine Gruppe aus unterschiedlichsten Spielern, gemeinsam verfolgen wir das Ziel, euch einen unvergesslichen Abend zu gestalten. Durch genau Detail Arbeit, gutes Management und ein wachsames Auge, ist es uns möglich die Squid Game Spiele auf MixelPixel.net zu veranstalten.</p><p>Schon seit Jahren arbeiten wir an diesem Projekt, sind durch höhen und tiefen gegangen. Unser Team ist mal geschrumpft, mal gewachsen. Eins ist aber sicher, den Traum von Squid Game auf MixelPixel haben wir nie aufgegeben!</p><ul><li>Hochwertige Custom-Maps und Minispiele</li><li>Professionelle Event-Organisation durch unser Team</li><li>Exklusive Preise und Auszeichnungen für die Besten</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="section highlight-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="mission-title">Unsere Mission</h2>
+                <p id="mission-subtitle">Was wollen wir erreichen?</p>
+                <span class="section-divider"></span>
+            </div>
+            <div class="card-grid mission-grid" id="mission-cards"><div class="card"><div class="mission-icon">✨</div><h3>Spaß</h3><p>Spaß für dich und deine Freunde!</p></div><div class="card"><div class="mission-icon">🦸</div><h3>Aktion</h3><p>Ein unvergesslicher Abend</p></div><div class="card"><div class="mission-icon">🐲</div><h3>Alternative zum Drachenkampf</h3><p>Unser großes Ziel ist es, eine Alternative zum Drachenkampf zu sein, ein Event, dass immer 2 Wochen Abstand vom Drachenkampf stattfindet.</p></div><div class="card"><div class="mission-icon">🤑</div><h3>Money</h3><p>Unser finanzielles Ziel ist es, jeden Monat eine Million Münzen zu verlosen.</p></div></div>
+        </div>
+    </section>
+
+    <!-- Geschichte bleibt bis zur redaktionellen Ergänzung leer. -->
+
+    <!-- FOOTER -->
+    <footer><div class="container"><div class="footer-inner">
+    <div class="footer-brand"><span>MP</span>SQ – MixelPixel Squid Game</div>
+    <nav class="footer-nav" aria-label="Weitere Seiten"><a href="/ueber-uns">Über uns</a><a href="/event">Event</a><a href="/stats">Stats</a><a href="/team">Team</a><a href="/mod">MPSQ Mod</a><a href="/mixelpixel">MixelPixel</a><a href="/sozial-media">Sozial Media</a></nav>
+    </div><div class="footer-bottom">&copy; 2026 MPSQ – MixelPixel Squid Game. Ein Projekt auf <a href="https://mixelpixel.net" target="_blank" rel="noopener noreferrer">MixelPixel</a>.</div></div></footer>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/main.js?v=20261205-2"></script>
+    <script>
+        // Helper: safely set text content
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        }
+
+        // Render about section from JSON data
+        // Note: paragraphs intentionally support <strong> HTML for bold formatting (trusted JSON source)
+        function renderAbout(data) {
+            const container = document.getElementById('about-text');
+            if (!container || !data.about) return;
+            const ab = data.about;
+            let html = `<h2>${escapeHtml(ab.title).replace('MPSQ', '<span style="color:var(--accent-red)">MPSQ</span>')}</h2>`;
+            (ab.paragraphs || []).forEach(p => {
+                html += `<p>${p}</p>`;
+            });
+            if (ab.listItems && ab.listItems.length) {
+                html += '<ul>' + ab.listItems.map(li => `<li>${escapeHtml(li)}</li>`).join('') + '</ul>';
+            }
+            container.innerHTML = html;
+        }
+
+        // Render mission cards from JSON data
+        function renderMission(data) {
+            if (!data.mission) return;
+            const m = data.mission;
+            setText('mission-title', m.title);
+            setText('mission-subtitle', m.subtitle);
+            const grid = document.getElementById('mission-cards');
+            if (!grid || !m.cards) return;
+            grid.innerHTML = m.cards.map(c => `
+                <div class="card">
+                    <div class="mission-icon">${escapeHtml(c.icon)}</div>
+                    <h3>${escapeHtml(c.title)}</h3>
+                    <p>${escapeHtml(c.text)}</p>
+                </div>`).join('');
+        }
+
+        function normalizeImageUrl(raw) {
+            const value = String(raw || '').trim();
+            if (!value) return '';
+            try {
+                const parsed = new URL(value, window.location.origin);
+                if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+                const decodedPath = decodeURIComponent(parsed.pathname || '');
+                if (decodedPath.split('/').some(segment => segment === '..')) return '';
+                return parsed.href;
+            } catch {
+                return '';
+            }
+        }
+
+        function renderTimelineImage(data) {
+            const img = document.getElementById('timeline-image');
+            const placeholder = document.getElementById('timeline-image-placeholder');
+            if (!img || !placeholder) return;
+            const history = data?.history || {};
+            const imageUrl = normalizeImageUrl(history.image_url || history.imageUrl);
+            if (imageUrl) {
+                img.src = imageUrl;
+                img.style.display = 'block';
+                placeholder.style.display = 'none';
+            } else {
+                img.removeAttribute('src');
+                img.style.display = 'none';
+                placeholder.style.display = 'flex';
+            }
+        }
+
+        // Render history entries from JSON data
+        function renderHistory(data) {
+            if (!data.history) return;
+            const h = data.history;
+            const title = String(h.title ?? '').trim().toLowerCase() === 'test' ? '' : h.title;
+            setText('history-title', title);
+            const container = document.getElementById('history-entries');
+            if (!container || !h.entries) return;
+            const entries = (h.entries || []).filter(e =>
+                String(e?.year ?? '').trim().toLowerCase() !== 'test' &&
+                String(e?.text ?? '').trim().toLowerCase() !== 'test'
+            );
+            container.innerHTML = entries.map((e, i) => `
+                <div class="info-box" ${i < entries.length - 1 ? 'style="margin-bottom:20px;"' : ''}>
+                    <p>
+                        <strong style="color:var(--text-primary);">${escapeHtml(e.year)}</strong><br>
+                        ${escapeHtml(e.text)}
+                    </p>
+                </div>`).join('');
+        }
+
+        function escapeHtml(str) {
+            const d = document.createElement('div');
+            d.appendChild(document.createTextNode(String(str)));
+            return d.innerHTML;
+        }
+
+        function renderAll(data) {
+            renderAbout(data);
+            renderMission(data);
+            renderHistory(data);
+            renderTimelineImage(data);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const localResponse = await fetch('data/ueber-uns.json', { cache: 'no-store' });
+                if (!localResponse.ok) throw new Error('Lokale Inhalte nicht erreichbar');
+                const local = await localResponse.json();
+                renderAll(local);
+                try {
+                    const response = await fetch(`${window.API_BASE_URL}/api/content-blocks?key=ueber-uns`, { signal: AbortSignal.timeout(8000) });
+                    if (!response.ok) return;
+                    const result = await response.json();
+                    const remote = result?.data?.value;
+                    if (!remote) return;
+                    // Copy, the arena image and history are maintained locally; mission text stays editable online.
+                    renderAll({ ...local, ...remote, about: { ...remote.about, ...local.about }, history: local.history });
+                } catch { /* Keep the local content when the API is unavailable. */ }
+            } catch (error) { console.warn(error); }
+        });
+    </script>
+</body>
+</html>
+
