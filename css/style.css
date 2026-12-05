@@ -415,6 +415,36 @@ ul {
     grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
 }
 
+/* Four compact mission cards; keep the two game seasons side by side. */
+#mission-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+#mission-cards .card { padding: 24px; }
+#mission-cards .mission-icon { font-size: 1.8rem; margin-bottom: 12px; }
+#mission-cards h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: 8px; }
+#mission-cards p { color: var(--text-secondary); font-size: .875rem; line-height: 1.6; }
+#games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 920px;
+    margin-inline: auto;
+}
+#games-grid > .card:first-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 24px) / 2);
+    justify-self: center;
+}
+#games-grid h3 { margin-bottom: 8px; }
+#games-grid p { color: var(--text-secondary); font-size: .875rem; line-height: 1.6; }
+.about-visual.about-arena { aspect-ratio: 2560 / 1334; overflow: hidden; }
+@media (max-width: 1000px) {
+    #mission-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    #mission-cards, #games-grid { grid-template-columns: 1fr; }
+    #games-grid > .card:first-child { width: 100%; }
+}
+
 /* ===========================
    TEAM MEMBERS
    =========================== */
