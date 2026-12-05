@@ -32,10 +32,9 @@ Kurze Adressen / Hosting
 - Die alten HTML-Dateien bleiben für bestehende Links erhalten. Beim Öffnen
   wird die sichtbare Adresse auf die kurze Form normalisiert, inklusive Hash
   und Query. Externe Links bleiben unverändert.
-- Die Seitenordner enthalten generierte index.html-Kopien für statisches
-  Hosting, auch GitHub Pages. Nach Änderungen an einer HTML-Datei im
-  Hauptverzeichnis immer ausführen: python tools/build-routes.py
-  Die erzeugten Ordner müssen mit hochgeladen werden.
+- Die HTML-Dateien bleiben direkt im Hauptverzeichnis. GitHub Pages liefert
+  beispielsweise team.html auch unter /team aus. Zusätzliche Seitenordner
+  und ein Kopierskript sind nicht nötig. HTML-Dateien direkt bearbeiten.
 - Cloudflare Pages: _redirects liefert /stats/Spielername direkt aus.
 - GitHub Pages: 404.html leitet Spielerprofile an die Statistikseite weiter;
   diese stellt die saubere Profiladresse wieder her. Der erste HTTP-Aufruf
@@ -43,9 +42,15 @@ Kurze Adressen / Hosting
   Für direkte HTTP-200-Antworten ist ein Host mit Rewrite-Unterstützung nötig.
 - Hosting ist wie bisher für die Wurzel der eigenen Domain eingerichtet.
   Bei einem Unterordner-Hosting müssen die Basisadressen angepasst werden.
-- Eine lokale Vorschau mit Unterstützung für Spielerpfade wurde unter
-  http://127.0.0.1:8766 eingerichtet. Ein normaler statischer Server zeigt die
-  Hauptseiten; dynamische Spielerpfade benötigen Rewrite/404-Unterstützung.
+- Die lokale Vorschau muss kurze Pfade wie /team auf team.html abbilden;
+  ein einfacher Python-Standardserver macht das nicht automatisch.
+  Spielerpfade benötigen zusätzlich Rewrite/404-Unterstützung.
+
+Dieses korrigierte Update ersetzt das vorige Statistik-Update. Falls dessen
+erzeugte Seitenordner bereits ins Repository kopiert wurden, die dortigen
+index.html-Kopien und tools/build-routes.py entfernen. Andere Dateien in
+gleichnamigen Ordnern nicht entfernen. Bestehende Ordner wie assets, auth,
+css, data, js und supabase gehören weiterhin zum Projekt.
 
 Weitere Änderungen
 - MPSQ-Logo als ICO/PNG-Favicon, zusätzlich Apple-Touch-Icon.
