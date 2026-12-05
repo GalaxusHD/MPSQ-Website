@@ -29,8 +29,10 @@ Skins und externe Dienste
   Quelle: https://github.com/bs-community/skinview3d
   Download: offizielles npm-Archiv, SHA-512 gegen Registry-Integrität geprüft.
   Bibliothek und Lizenzen liegen in js/vendor. Äußere Skin-Ebene ist aktiv.
-- Animation: kurzer Auftritt mit Schritten, Begrüßungswinken, danach eine
-  Schleife mit sanften Kopf-/Armbewegungen und gelegentlichem Winken.
+- Animation: Auftritt nach dem Referenzvideo mit Drehung von der Dreiviertel-
+  in die Vorderansicht. Die Statistikfelder erscheinen gemeinsam mit dem Skin
+  zeitlich versetzt. Danach sanfte Kopf-, Arm- und Körperbewegungen ohne Winken.
+  Bei fehlendem Skin bleiben die Statistikfelder trotzdem sichtbar.
   Im Hintergrund pausiert die Animation; reduzierte Bewegung wird beachtet.
 
 Kurze Adressen / Hosting
