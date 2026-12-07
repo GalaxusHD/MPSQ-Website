@@ -1,0 +1,7 @@
+/* Original rank badges, shown in the event's role order. */
+.mod-content .rank-list{list-style:none;padding:0;margin:32px 0;display:grid;gap:16px}
+.rank-entry{padding:24px 28px;border:1px solid var(--border-color,#30363d);border-radius:14px;background:var(--bg-card,#1c2128)}
+.mod-content .rank-entry h2{margin:0 0 16px;line-height:1}
+.rank-entry img{display:block;width:auto;height:32px;max-width:100%;object-fit:contain;object-position:left;image-rendering:pixelated}
+.mod-content .rank-entry p{margin:0;line-height:1.8}
+@media(max-width:600px){.rank-entry{padding:20px}.rank-entry img{height:28px}}
