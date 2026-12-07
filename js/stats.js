@@ -13,6 +13,8 @@
     const {parseName, resolveSkin, rankFor} = window.MPSQStatsPlayer;
     function dispose() {
         controller?.abort();
+        form.classList.remove('is-relocating');
+        form.inert = false;
         cancelAnimationFrame(animationFrame);
         viewer?.dispose();
         viewer = null;
@@ -23,15 +25,38 @@
     });
     resize.observe(stage);
 
+    async function relocateSearch(signal) {
+        if (root.classList.contains('is-profile')) return;
+        const restoreFocus = form.contains(document.activeElement);
+        form.classList.add('is-relocating');
+        form.inert = true;
+        if (!reducedMotion.matches) await new Promise(resolve => {
+            const finish = () => {
+                clearTimeout(timer);
+                signal.removeEventListener('abort', finish);
+                resolve();
+            };
+            const timer = setTimeout(finish, 240);
+            signal.addEventListener('abort', finish, {once: true});
+        });
+        if (signal.aborted) return;
+        // Change position only at zero opacity; never animate layout coordinates.
+        root.classList.add('is-profile');
+        profile.hidden = false;
+        void form.offsetWidth;
+        form.classList.remove('is-relocating');
+        form.inert = false;
+        if (restoreFocus) input.focus({preventScroll: true});
+    }
+
     async function showPlayer(player) {
         const request = ++revision;
         dispose();
         controller = new AbortController();
         const signal = controller.signal;
         const timeout = setTimeout(() => controller?.signal === signal && controller.abort(), 18000);
-        root.classList.add('is-profile');
         window.scrollTo({top: 0, behavior: 'instant'});
-        profile.hidden = false;
+        profile.hidden = !root.classList.contains('is-profile');
         profile.classList.remove('is-entering');
         // Wait for the skin so the character and panels enter together.
         profile.classList.add('is-awaiting-skin');
@@ -47,6 +72,8 @@
         stage.setAttribute('aria-busy', 'true');
         let currentViewer;
         try {
+            await relocateSearch(signal);
+            if (request !== revision || signal.aborted) return;
             const skin = await resolveSkin(player, signal);
             if (request !== revision) return;
             const knownRank = rankFor(skin);
@@ -81,10 +108,12 @@
                 if (!document.hidden) {
                     if (!reducedMotion.matches) elapsed += delta;
                     window.MPSQStatsMotion.pose(viewer.playerObject, elapsed, reducedMotion.matches);
+                    viewer.zoom = window.MPSQStatsMotion.zoom(elapsed, reducedMotion.matches);
                 }
                 animationFrame = requestAnimationFrame(animate);
             };
             window.MPSQStatsMotion.pose(viewer.playerObject, 0, reducedMotion.matches);
+            viewer.zoom = window.MPSQStatsMotion.zoom(0, reducedMotion.matches);
             animationFrame = requestAnimationFrame(animate);
         } catch (error) {
             if (request !== revision) return;
