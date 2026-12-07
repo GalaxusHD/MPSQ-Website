@@ -1,4 +1,4 @@
-Website-Update: Statistiken und kurze Adressen, 5. Dezember 2026
+Website-Update: Stats-Intro und Rang-Wiki, 7. Dezember 2026
 
 Statistikseite
 - Einstieg unter /stats, Spielerprofile unter /stats/Spielername.
@@ -29,11 +29,16 @@ Skins und externe Dienste
   Quelle: https://github.com/bs-community/skinview3d
   Download: offizielles npm-Archiv, SHA-512 gegen Registry-Integrität geprüft.
   Bibliothek und Lizenzen liegen in js/vendor. Äußere Skin-Ebene ist aktiv.
-- Animation: Auftritt nach dem Referenzvideo mit Drehung von der Dreiviertel-
-  in die Vorderansicht. Die Statistikfelder erscheinen gemeinsam mit dem Skin
-  zeitlich versetzt. Danach sanfte Kopf-, Arm- und Körperbewegungen ohne Winken.
-  Bei fehlendem Skin bleiben die Statistikfelder trotzdem sichtbar.
+- Animation: 3,2 Sekunden langer Auftritt mit Kamerarückfahrt aus der
+  Dreiviertelansicht. Der Kopf schaut zuerst zum Betrachter; der Körper folgt.
+  Statistikfelder erscheinen zeitversetzt. Danach unabhängige Kopfbewegung,
+  Atmung und ruhige Arme ohne Winken. Die äußere Skin-Ebene bleibt sichtbar.
+- Das Suchfeld blendet am Einstieg aus, wechselt unsichtbar nach oben links
+  und blendet dort wieder ein. Navigation zurück bricht den Übergang ab.
+- Bei fehlendem Skin bleiben die Statistikfelder trotzdem sichtbar.
   Im Hintergrund pausiert die Animation; reduzierte Bewegung wird beachtet.
+- Mod Wiki /mod#raenge: neun Ränge in der vorgegebenen Reihenfolge,
+  mit Original-Rang-Icons aus der Mod und den gelieferten Beschreibungen.
 
 Kurze Adressen / Hosting
 - Interne Links verwenden /team, /event, /mod usw.; das Logo verweist auf /.
